@@ -1,9 +1,9 @@
-// app/api/import/route.ts
+// app/api/import/route.js
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Guest from '@/models/Guest';
 
-export async function POST(request: Request) {
+export async function POST(request) {
   try {
     await connectDB();
     const body = await request.json();
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     }
 
     let addedCount = 0;
-    let errorMessages: string[] = [];
+    let errorMessages = [];
 
     for (const item of guestList) {
       if (!item.code || !item.name) {
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       }
 
       try {
-        await (Guest as any).findOneAndUpdate(
+        await Guest.findOneAndUpdate(
           { code: item.code.trim() },
           { 
             name: item.name.trim(),
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
           { upsert: true, new: true }
         );
         addedCount++;
-      } catch (err: any) {
+      } catch (err) {
         errorMessages.push(`Lỗi khi thêm ${item.name}: ${err.message}`);
       }
     }
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
       errors: errorMessages.length > 0 ? errorMessages : undefined
     });
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Import error:', error);
     return NextResponse.json(
       { success: false, error: 'Lỗi đồng bộ: ' + error.message },

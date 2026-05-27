@@ -1,9 +1,9 @@
-// app/api/admin/guests/route.ts
+// app/api/admin/guests/route.js
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Guest from '@/models/Guest';
 
-export async function GET(request: Request) {
+export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const password = searchParams.get('password');
 
@@ -16,7 +16,7 @@ export async function GET(request: Request) {
 
   try {
     await connectDB();
-    const guests = await (Guest as any).find({})
+    const guests = await Guest.find({})
       .sort({ rsvp: 1, updatedAt: -1 })
       .lean();
     
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
       success: true, 
       guests: JSON.parse(JSON.stringify(guests)) 
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error loading guests:', error);
     return NextResponse.json(
       { success: false, error: 'Lỗi tải dữ liệu: ' + error.message },

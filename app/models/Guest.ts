@@ -1,20 +1,7 @@
 // models/Guest.ts
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import mongoose from 'mongoose';
 
-export interface IGuest extends Document {
-  code: string;
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  rsvp: 'pending' | 'confirmed' | 'declined';
-  guestsCount: number;
-  note: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-const GuestSchema = new Schema({
+const GuestSchema = new mongoose.Schema({
   code: { type: String, required: true, unique: true },
   name: { type: String, required: true },
   company: { type: String, default: '' },
@@ -31,6 +18,7 @@ const GuestSchema = new Schema({
   timestamps: true
 });
 
-const Guest: Model<IGuest> = mongoose.models.Guest as Model<IGuest> || mongoose.model<IGuest>('Guest', GuestSchema);
+// Fix: Use type assertion to avoid union type issues
+const Guest = (mongoose.models.Guest || mongoose.model('Guest', GuestSchema)) as typeof mongoose.models.Guest;
 
 export default Guest;

@@ -1,9 +1,9 @@
-// app/api/rsvp/route.ts
+// app/api/rsvp/route.js
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Guest from '@/models/Guest';
 
-export async function POST(request: Request) {
+export async function POST(request) {
   try {
     await connectDB();
     const body = await request.json();
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const updateData: any = {
+    const updateData = {
       rsvp,
       updatedAt: new Date()
     };
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       updateData.note = String(note).slice(0, 500);
     }
 
-    const updatedGuest = await (Guest as any).findOneAndUpdate(
+    const updatedGuest = await Guest.findOneAndUpdate(
       { code },
       updateData,
       { new: true }
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
       guest: JSON.parse(JSON.stringify(updatedGuest))
     });
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('RSVP error:', error);
     return NextResponse.json(
       { success: false, error: 'Có lỗi xảy ra: ' + error.message },
