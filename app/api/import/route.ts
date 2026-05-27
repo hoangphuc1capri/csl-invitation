@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       }
 
       try {
-        await Guest.findOneAndUpdate(
+        await (Guest as any).findOneAndUpdate(
           { code: item.code.trim() },
           { 
             name: item.name.trim(),

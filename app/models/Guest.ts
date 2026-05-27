@@ -1,5 +1,5 @@
 // models/Guest.ts
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IGuest extends Document {
   code: string;
@@ -14,7 +14,7 @@ export interface IGuest extends Document {
   updatedAt: Date;
 }
 
-const GuestSchema = new Schema<IGuest>({
+const GuestSchema = new Schema({
   code: { type: String, required: true, unique: true },
   name: { type: String, required: true },
   company: { type: String, default: '' },
@@ -31,4 +31,6 @@ const GuestSchema = new Schema<IGuest>({
   timestamps: true
 });
 
-export default mongoose.models.Guest || mongoose.model<IGuest>('Guest', GuestSchema);
+const Guest: Model<IGuest> = mongoose.models.Guest as Model<IGuest> || mongoose.model<IGuest>('Guest', GuestSchema);
+
+export default Guest;

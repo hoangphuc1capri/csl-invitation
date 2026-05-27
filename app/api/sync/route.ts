@@ -69,7 +69,7 @@ export async function GET() {
       if (name) {
         const autoCode = convertToSlug(name);
 
-        await Guest.findOneAndUpdate(
+        await (Guest as any).findOneAndUpdate(
           { code: autoCode },
           { 
             name,

@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       updateData.note = String(note).slice(0, 500);
     }
 
-    const updatedGuest = await Guest.findOneAndUpdate(
+    const updatedGuest = await (Guest as any).findOneAndUpdate(
       { code },
       updateData,
       { new: true }
