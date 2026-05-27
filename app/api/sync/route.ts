@@ -77,7 +77,7 @@ export async function GET() {
             rsvp: 'pending',
             updatedAt: new Date()
           },
-          { upsert: true, returnDocument: 'after' }
+          { upsert: true, new: true }
         );
         updatedCount++;
       }

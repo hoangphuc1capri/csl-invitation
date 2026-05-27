@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     const updatedGuest = await Guest.findOneAndUpdate(
       { code },
       updateData,
-      { returnDocument: 'after' }
+      { new: true }
     );
 
     if (!updatedGuest) {

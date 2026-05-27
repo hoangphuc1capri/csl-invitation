@@ -34,7 +34,7 @@ export async function POST(request: Request) {
             email: item.email?.trim() || '',
             phone: item.phone?.trim() || ''
           },
-          { upsert: true, returnDocument: 'after' }
+          { upsert: true, new: true }
         );
         addedCount++;
       } catch (err: any) {
