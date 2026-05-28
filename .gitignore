@@ -30,6 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# Demo pages (not for production)
+app/demo-invitation/
+
 # env files (can opt-in for committing if needed)
 .env*
 

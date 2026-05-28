@@ -36,14 +36,17 @@ export default function CountdownTimer({ targetDate }) {
 
   if (!mounted) {
     return (
-      <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-slate-200/50 border border-white/60">
-        <div className="flex justify-center gap-4">
+      <div className="rounded-2xl p-4" style={{ background: 'rgba(181, 101, 67, 0.1)' }}>
+        <div className="flex justify-center gap-3">
           {['Ngày', 'Giờ', 'Phút', 'Giây'].map((label) => (
             <div key={label} className="text-center">
-              <div className="w-16 h-20 bg-orange-50 rounded-xl flex items-center justify-center">
-                <span className="text-2xl font-bold text-orange-500">--</span>
+              <div 
+                className="w-14 h-16 md:w-16 md:h-20 rounded-xl flex items-center justify-center"
+                style={{ background: 'rgba(181, 101, 67, 0.15)' }}
+              >
+                <span className="text-2xl font-bold" style={{ color: '#D45D3B' }}>--</span>
               </div>
-              <span className="text-xs text-slate-500 mt-2 block font-medium">{label}</span>
+              <span className="text-xs mt-2 block" style={{ color: '#9A8B7A' }}>{label}</span>
             </div>
           ))}
         </div>
@@ -59,31 +62,28 @@ export default function CountdownTimer({ targetDate }) {
   ];
 
   return (
-    <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-slate-200/50 border border-white/60">
-      <p className="text-center text-xs uppercase tracking-widest text-slate-500 mb-4 font-bold">
-        Đếm ngược đến ngày trọng đại
-      </p>
-      <div className="flex justify-center gap-3 md:gap-4">
+    <div className="rounded-2xl p-4" style={{ background: 'transparent' }}>
+      <div className="flex justify-center gap-3">
         {timeBlocks.map(({ value, label }) => (
           <div key={label} className="text-center group">
             <div className="relative">
-              <div className="w-16 h-20 md:w-20 md:h-24 bg-gradient-to-br from-orange-500 to-rose-500 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/20 group-hover:shadow-xl transition-all transform group-hover:scale-105">
-                <span className="text-2xl md:text-4xl font-black text-white tabular-nums">
+              <div 
+                className="w-14 h-16 md:w-16 md:h-20 rounded-xl flex items-center justify-center"
+                style={{ 
+                  background: 'linear-gradient(145deg, #B56543, #9A5840)',
+                  boxShadow: '0 4px 12px rgba(181, 101, 67, 0.25)'
+                }}
+              >
+                <span className="text-2xl md:text-3xl font-black text-white tabular-nums">
                   {String(value).padStart(2, '0')}
                 </span>
               </div>
-              {/* Decorative corner */}
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-white/30 rounded-tl-lg rounded-br-md" />
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-white/20 rounded-tl-lg rounded-br-md" />
             </div>
-            <span className="text-xs md:text-sm text-slate-600 mt-2 block font-semibold">{label}</span>
+            <span className="text-xs mt-2 block" style={{ color: '#9A8B7A' }}>{label}</span>
           </div>
         ))}
       </div>
-      
-      {/* Event reminder */}
-      <p className="text-center text-xs text-slate-400 mt-4 font-medium">
-        Hẹn gặp bạn tại Hồn Gốm! 🏺
-      </p>
     </div>
   );
 }
