@@ -24,14 +24,18 @@ export async function generateMetadata({ params }) {
   
   const name = guest?.name || 'Quý Khách';
   const company = guest?.company || 'Cựu sinh viên Khóa 2020';
-  const ogImageUrl = `/api/og?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hon-gom.vercel.app';
+  const ogImageUrl = `${siteUrl}/api/og?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}`;
 
   return {
     title: `Hồn Gốm - Lời mời dành cho ${name}`,
     description: `Trân trọng kính mời ${name} - ${company} đến với sự kiện Hồn Gốm`,
+    metadataBase: new URL(siteUrl),
     openGraph: {
       title: 'Hồn Gốm - Thiệp Mời',
       description: `Trân trọng kính mời ${name} - ${company}`,
+      url: `${siteUrl}/invitation/${code}`,
+      siteName: 'Hồn Gốm',
       images: [
         {
           url: ogImageUrl,
@@ -47,6 +51,10 @@ export async function generateMetadata({ params }) {
       title: 'Hồn Gốm - Thiệp Mời',
       description: `Trân trọng kính mời ${name} - ${company}`,
       images: [ogImageUrl],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }
