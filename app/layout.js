@@ -24,6 +24,8 @@ export const metadata = {
   description: "Chương trình nghệ thuật gốm",
   icons: {
     icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 

@@ -18,6 +18,39 @@ async function getGuestData(code) {
 // Event date: October 10, 2026 at 18:00
 const EVENT_DATE = '2026-10-10T18:00:00';
 
+export async function generateMetadata({ params }) {
+  const { code } = await params;
+  const guest = await getGuestData(code);
+  
+  const name = guest?.name || 'Quý Khách';
+  const company = guest?.company || 'Cựu sinh viên Khóa 2020';
+  const ogImageUrl = `/api/og?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}`;
+
+  return {
+    title: `Hồn Gốm - Lời mời dành cho ${name}`,
+    description: `Trân trọng kính mời ${name} - ${company} đến với sự kiện Hồn Gốm`,
+    openGraph: {
+      title: 'Hồn Gốm - Thiệp Mời',
+      description: `Trân trọng kính mời ${name} - ${company}`,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: 'Hồn Gốm Invitation',
+        },
+      ],
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Hồn Gốm - Thiệp Mời',
+      description: `Trân trọng kính mời ${name} - ${company}`,
+      images: [ogImageUrl],
+    },
+  };
+}
+
 export default async function InvitationPage({ params }) {
   const { code } = await params;
   const guest = await getGuestData(code);
