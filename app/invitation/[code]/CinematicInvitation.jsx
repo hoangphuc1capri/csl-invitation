@@ -104,7 +104,7 @@ const styles = `
 `;
 
 // ==========================================
-// WATER EFFECTS COMPONENTS
+// WATER & FIRE EFFECTS COMPONENTS
 // ==========================================
 
 function EnhancedSparkles() {
@@ -204,6 +204,64 @@ function WaterMist() {
           depthWrite={false}
         />
       </mesh>
+    </group>
+  );
+}
+
+function FireEmbers() {
+  const meshRef = useRef();
+  const count = 100;
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  
+  const particles = useMemo(() => {
+    const temp = [];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 1.5 + Math.random() * 3;
+      temp.push({
+        x: Math.cos(angle) * radius,
+        y: Math.random() * 4 - 1,
+        z: Math.sin(angle) * radius,
+        speed: 0.02 + Math.random() * 0.03,
+        offset: Math.random() * Math.PI * 2,
+        scale: 0.05 + Math.random() * 0.1
+      });
+    }
+    return temp;
+  }, [count]);
+
+  useFrame(({ clock }) => {
+    if (!meshRef.current) return;
+    const t = clock.elapsedTime;
+    
+    particles.forEach((p, i) => {
+      p.y += p.speed;
+      if (p.y > 3) {
+        p.y = -1;
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 1.5 + Math.random() * 3;
+        p.x = Math.cos(angle) * radius;
+        p.z = Math.sin(angle) * radius;
+      }
+      
+      const wobble = Math.sin(t * 3 + p.offset) * 0.15;
+      dummy.position.set(p.x + wobble, p.y, p.z);
+      dummy.rotation.set(t + p.offset, t * 0.5 + p.offset, 0);
+      dummy.scale.setScalar(p.scale * (0.8 + Math.sin(t * 4 + p.offset) * 0.2));
+      dummy.updateMatrix();
+      meshRef.current.setMatrixAt(i, dummy.matrix);
+    });
+    meshRef.current.instanceMatrix.needsUpdate = true;
+  });
+
+  return (
+    <group position={[0, -0.5, 0]}>
+      <instancedMesh ref={meshRef} args={[null, null, count]}>
+        <octahedronGeometry args={[0.15, 0]} />
+        <meshBasicMaterial color="#FF4500" transparent opacity={0.9} />
+      </instancedMesh>
+      {/* Glow effect */}
+      <pointLight color="#FF6B35" intensity={0.5} distance={4} position={[0, 1, 0]} />
     </group>
   );
 }
@@ -353,6 +411,7 @@ function SceneController() {
       <Environment preset="city" />
       <EnhancedSparkles />
       <WaterMist />
+      <FireEmbers />
       <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
         <ProceduralVase vaseRef={vaseRef} materialRef={materialRef} />
       </Float>
