@@ -416,7 +416,15 @@ function SceneController() {
         <ProceduralVase vaseRef={vaseRef} materialRef={materialRef} />
       </Float>
       <FloatingShards shardsRef={shardsRef} />
-      <ContactShadows position={[0, -2.5, 0]} opacity={0.4} scale={10} blur={2} far={4} color="#8B6B4F" />
+      <ContactShadows 
+        position={[0, -2.5, 0]} 
+        opacity={0.3} 
+        scale={12} 
+        blur={3} 
+        far={5} 
+        color="#8B6B4F"
+        frames={1}
+      />
     </>
   );
 }
