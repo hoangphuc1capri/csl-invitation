@@ -104,6 +104,111 @@ const styles = `
 `;
 
 // ==========================================
+// WATER EFFECTS COMPONENTS
+// ==========================================
+
+function EnhancedSparkles() {
+  return (
+    <>
+      {/* Primary sparkles - Pearl/Ivory tone */}
+      <Sparkles 
+        count={200} 
+        scale={12} 
+        size={2.5} 
+        speed={0.12} 
+        opacity={0.7}
+        color="#F5F0E8"
+      />
+      {/* Secondary sparkles - Soft blue-green (water reflection) */}
+      <Sparkles 
+        count={80} 
+        scale={8} 
+        size={1.5} 
+        speed={0.25} 
+        opacity={0.5}
+        color="#B8D4D8"
+      />
+      {/* Tertiary sparkles - Warm gold highlights */}
+      <Sparkles 
+        count={50} 
+        scale={6} 
+        size={1} 
+        speed={0.18} 
+        opacity={0.4}
+        color="#E8D5B7"
+      />
+      {/* Fine dust particles */}
+      <Sparkles 
+        count={300} 
+        scale={15} 
+        size={0.8} 
+        speed={0.08} 
+        opacity={0.3}
+        color="#FFFFFF"
+      />
+    </>
+  );
+}
+
+function WaterMist() {
+  const meshRef = useRef();
+  const mesh2Ref = useRef();
+  
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    
+    if (meshRef.current) {
+      meshRef.current.rotation.y = t * 0.03;
+      meshRef.current.material.opacity = 0.06 + Math.sin(t * 0.5) * 0.02;
+    }
+    
+    if (mesh2Ref.current) {
+      mesh2Ref.current.rotation.y = -t * 0.02;
+      mesh2Ref.current.material.opacity = 0.04 + Math.cos(t * 0.3) * 0.015;
+    }
+  });
+
+  return (
+    <group>
+      {/* Outer mist layer */}
+      <mesh ref={meshRef} position={[0, -0.5, 0]}>
+        <cylinderGeometry args={[4, 4.5, 1.5, 32, 1, true]} />
+        <meshBasicMaterial 
+          color="#A8C5C8"
+          transparent 
+          opacity={0.06} 
+          side={THREE.DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      
+      {/* Inner mist layer */}
+      <mesh ref={mesh2Ref} position={[0, -0.3, 0]}>
+        <cylinderGeometry args={[2.5, 3, 2, 32, 1, true]} />
+        <meshBasicMaterial 
+          color="#C5D8DA"
+          transparent 
+          opacity={0.04} 
+          side={THREE.DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      
+      {/* Ground mist */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.2, 0]}>
+        <planeGeometry args={[12, 12]} />
+        <meshBasicMaterial 
+          color="#B8CDB2"
+          transparent 
+          opacity={0.08} 
+          depthWrite={false}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+// ==========================================
 // 3D COMPONENTS
 // ==========================================
 
@@ -246,7 +351,8 @@ function SceneController() {
       <directionalLight position={[-5, 3, 2]} intensity={0.8} color="#FFE4C4" />
       <directionalLight position={[0, -3, 3]} intensity={0.3} color="#738A7C" />
       <Environment preset="city" />
-      <Sparkles count={150} scale={12} size={1.5} speed={0.2} opacity={0.4} color="#E2D8C5" />
+      <EnhancedSparkles />
+      <WaterMist />
       <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
         <ProceduralVase vaseRef={vaseRef} materialRef={materialRef} />
       </Float>
