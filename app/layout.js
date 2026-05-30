@@ -22,6 +22,9 @@ const playfair = Playfair_Display({
 export const metadata = {
   title: "Hồn Gốm - Thiệp Mời",
   description: "Chương trình nghệ thuật gốm",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({ children }) {
