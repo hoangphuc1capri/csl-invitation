@@ -125,19 +125,19 @@ const styles = `
 function OptimizedSparkles() {
   return (
     <>
-      <Sparkles 
-        count={80} 
-        scale={10} 
-        size={1.8} 
-        speed={0.12} 
+      <Sparkles
+        count={80}
+        scale={10}
+        size={1.8}
+        speed={0.12}
         opacity={0.5}
         color="#F5F0E8"
       />
-      <Sparkles 
-        count={30} 
-        scale={8} 
-        size={1.2} 
-        speed={0.2} 
+      <Sparkles
+        count={30}
+        scale={8}
+        size={1.2}
+        speed={0.2}
         opacity={0.3}
         color="#B8D4D8"
       />
@@ -159,10 +159,10 @@ function WaterMist() {
     <group>
       <mesh ref={meshRef} position={[0, -0.5, 0]}>
         <cylinderGeometry args={[4, 4.3, 1.2, 24, 1, true]} />
-        <meshBasicMaterial 
+        <meshBasicMaterial
           color="#A8C5C8"
-          transparent 
-          opacity={0.04} 
+          transparent
+          opacity={0.04}
           side={THREE.DoubleSide}
           depthWrite={false}
         />
@@ -175,7 +175,7 @@ function FireEmbers() {
   const meshRef = useRef();
   const count = 40;
   const dummy = useMemo(() => new THREE.Object3D(), []);
-  
+
   const particles = useMemo(() => {
     const temp = [];
     for (let i = 0; i < count; i++) {
@@ -196,7 +196,7 @@ function FireEmbers() {
   useFrame(({ clock }) => {
     if (!meshRef.current) return;
     const t = clock.elapsedTime;
-    
+
     particles.forEach((p, i) => {
       p.y += p.speed;
       if (p.y > 2.5) {
@@ -206,7 +206,7 @@ function FireEmbers() {
         p.x = Math.cos(angle) * radius;
         p.z = Math.sin(angle) * radius;
       }
-      
+
       const wobble = Math.sin(t * 2 + p.offset) * 0.1;
       dummy.position.set(p.x + wobble, p.y, p.z);
       dummy.scale.setScalar(p.scale * (0.8 + Math.sin(t * 3 + p.offset) * 0.2));
@@ -237,7 +237,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
     canvas.width = 512;
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
-    
+
     // ĐÃ CẬP NHẬT: Dải màu Ombre xanh ngọc nhạt dịu và mượt mà hơn
     const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
     gradient.addColorStop(0.0, '#F4EFE2'); // Màu kem nhạt/beige sữa mềm mại ở miệng bình
@@ -245,14 +245,14 @@ function ProceduralVase({ vaseRef, materialRef }) {
     gradient.addColorStop(0.50, '#BCE4DB'); // Sắc xanh ngọc nhạt thanh thoát dịu mát
     gradient.addColorStop(0.80, '#96D4C7'); // Ngọc lam pastel thanh tao
     gradient.addColorStop(1.0, '#6BB3A4'); // Màu xanh ngọc nhạt nhẹ nhàng lắng sâu ở đáy
-    
-    ctx.fillStyle = gradient; 
+
+    ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
+
     // Cập nhật đường vân họa tiết màu lục ngọc nhạt nhã nhặn
     ctx.strokeStyle = '#32685E';
     ctx.lineWidth = 4;
-    
+
     const borderY = [40, 120, 190, 270, 360, 450];
     borderY.forEach((y) => {
       ctx.beginPath();
@@ -260,7 +260,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
       ctx.lineTo(canvas.width, y);
       ctx.stroke();
     });
-    
+
     for (let x = 40; x < canvas.width; x += 100) {
       for (let y = 80; y < 450; y += 150) {
         ctx.fillStyle = '#D6AA5F'; // Vàng nhạt vẽ cánh hoa tinh xảo
@@ -277,7 +277,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
         ctx.fill();
       }
     }
-    
+
     const texture = new THREE.CanvasTexture(canvas);
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.ClampToEdgeWrapping;
@@ -292,7 +292,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
       const t = i / segments;
       const y = (t - 0.5) * 5.2;
       let r = 0.4;
-      
+
       if (t < 0.15) {
         const n = t / 0.15;
         r = 0.52 - n * 0.08;
@@ -302,7 +302,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
       } else if (t < 0.82) {
         const n = (t - 0.45) / 0.37;
         const startR = 0.44;
-        const endR = 0.32; 
+        const endR = 0.32;
         r = startR - (startR - endR) * Math.sin(n * Math.PI / 2);
       } else {
         const n = (t - 0.82) / 0.18;
@@ -402,20 +402,20 @@ function SceneController() {
 
     // Quá trình hóa men được lùi trễ hơn (Bắt đầu tại mốc 2.6)
     tl.to(materialRef.current.color, { r: 1, g: 1, b: 1, duration: 1.1 }, 2.6)
-      .to(materialRef.current, { 
-        roughness: 0.05, 
-        clearcoat: 1.0, 
-        clearcoatRoughness: 0.05, 
-        metalness: 0.04, 
-        duration: 1.1 
+      .to(materialRef.current, {
+        roughness: 0.05,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        metalness: 0.04,
+        duration: 1.1
       }, 2.6)
       .to(transitionVal, {
         progress: 1.0,
         duration: 1.1,
         onUpdate: () => {
           if (
-            materialRef.current && 
-            materialRef.current.userData && 
+            materialRef.current &&
+            materialRef.current.userData &&
             materialRef.current.userData.shader
           ) {
             materialRef.current.userData.shader.uniforms.uTransition.value = transitionVal.progress;
@@ -446,23 +446,23 @@ function SceneController() {
       <directionalLight position={[10, 8, 5]} intensity={2.0} color="#FFFFFF" castShadow />
       <directionalLight position={[-10, 2, -2]} intensity={0.6} color="#FFE6D0" />
       <pointLight position={[0, 4, 2]} intensity={0.8} color="#FFFFFF" />
-      
+
       <fog attach="fog" args={['#F7F3ED', 6, 18]} />
-      
+
       <OptimizedSparkles />
       <WaterMist />
       <FireEmbers />
-      
+
       <Float speed={1.2} rotationIntensity={0.12} floatIntensity={0.25}>
         <ProceduralVase vaseRef={vaseRef} materialRef={materialRef} />
       </Float>
-      
-      <ContactShadows 
-        position={[0, -2.5, 0]} 
-        opacity={0.15} 
-        scale={8} 
-        blur={2.5} 
-        far={4} 
+
+      <ContactShadows
+        position={[0, -2.5, 0]}
+        opacity={0.15}
+        scale={8}
+        blur={2.5}
+        far={4}
         color="#8B6B4F"
         frames={1}
       />
@@ -574,7 +574,7 @@ function ClubRegisterForm({ clubCode }) {
 function InvitationContent({ guest }) {
   const searchParams = useSearchParams();
   const nameQuery = searchParams.get('to') || searchParams.get('name');
-  
+
   const getDisplayInfo = () => {
     const isClub = guest?.code?.startsWith('clb-') || !!guest?.originalClubCode;
     if (!isClub) {
@@ -588,7 +588,7 @@ function InvitationContent({ guest }) {
       subtitle: guest.team || null
     };
   };
-  
+
   const displayInfo = getDisplayInfo();
   const containerRef = useRef(null);
 
@@ -731,7 +731,7 @@ function InvitationContent({ guest }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-6xl w-full items-center">
           {/* Trái: Chừa khoảng trống căn chỉnh cho bình gốm trên Desktop */}
           <div className="hidden md:block min-h-[500px] pointer-events-none" />
-          
+
           {/* Phải: Thông tin Thời gian, Địa điểm & Bản đồ */}
           <div className="flex flex-col space-y-6 z-30 justify-center min-h-[50vh] md:min-h-[500px]">
             <div>
@@ -775,16 +775,16 @@ function InvitationContent({ guest }) {
                     </p>
                   </div>
                 </div>
-                
+
                 <div className="w-full h-44 rounded-xl overflow-hidden shadow-inner border border-white/40">
-                  <iframe 
-                    src="https://maps.google.com/maps?q=161%20%C4%90i%E1%BB%87n%20Bi%C3%AAn%20Ph%E1%BB%A7,%20Ph%C6%B0%E1%BB%9Dng%20Gia%20%C4%90%E1%BB%8Bnh,%20TPHCM&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                    width="100%" 
-                    height="100%" 
-                    style={{ border: 0 }} 
-                    allowFullScreen="" 
-                    loading="lazy" 
-                    referrerPolicy="no-referrer-when-downgrade" 
+                  <iframe
+                    src="https://maps.google.com/maps?q=161%20%C4%90i%E1%BB%87n%20Bi%C3%AAn%20Ph%E1%BB%A7,%20Ph%C6%B0%E1%BB%9Dng%20Gia%20%C4%90%E1%BB%8Bnh,%20TPHCM&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
                   />
                 </div>
               </div>
@@ -852,35 +852,35 @@ function InvitationContent({ guest }) {
 
             {/* Thẻ mô hình nam nữ thiết kế phác thảo Áo Dài truyền thống Việt Nam chân thực */}
             <div className="grid grid-cols-2 gap-4">
-              
+
               {/* Mô hình Quý Cô Áo Dài (Ladies Model) */}
               <div className="glass-card rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#738A7C]/20 hover:-translate-y-1 transition-transform duration-300">
                 <div className="h-48 md:h-56 bg-[#F3ECE4] relative flex items-center justify-center overflow-hidden">
                   <div className="absolute w-36 h-36 rounded-full bg-[#B56543]/10 -bottom-10" />
-                  
+
                   <div className="w-24 h-40 z-10 relative mt-4">
                     <svg viewBox="0 0 100 150" className="w-full h-full drop-shadow">
                       {/* Pants (Quần lụa ống rộng) */}
                       <path d="M42,75 L32,138 H44 L45,75 Z" fill="#738A7C" opacity="0.8" />
                       <path d="M46,75 L46,138 H58 L48,75 Z" fill="#738A7C" opacity="0.8" />
-                      
+
                       {/* Back Flap (Tà sau) */}
                       <path d="M45,52 L34,136 Q42,138 52,136 L48,52 Z" fill="#9B4D2F" opacity="0.9" />
-                      
+
                       {/* Front Flap (Tà trước bay nhẹ mềm mại) */}
                       <path d="M43,32 Q49,30 50,30 Q51,30 57,32 L54,52 Q53,75 62,136 Q50,138 38,136 L46,52 Z" fill="#D45D3B" />
-                      
+
                       {/* Left Sleeve (Tay áo dài) */}
                       <path d="M43,32 L26,75 Q24,78 26,80 Q28,80 30,76 L44,45 Z" fill="#D45D3B" />
-                      
+
                       {/* Right Sleeve */}
                       <path d="M57,32 L74,75 Q76,78 74,80 Q72,80 70,76 L56,45 Z" fill="#D45D3B" />
-                      
+
                       {/* Head and traditional Mấn tròn tóc vấn */}
                       <circle cx="50" cy="20" r="5.5" fill="#8B6B4F" />
                       <path d="M42,17 C42,10 58,10 58,17 C58,19 42,19 42,17 Z" fill="#B56543" />
                       <path d="M44,17 C44,12 56,12 56,17 C56,18 44,18 44,17 Z" fill="#DFB15B" />
-                      
+
                       {/* Delicate Gold Waist Ribbon */}
                       <path d="M46,52 Q50,55 54,52" stroke="#DFB15B" strokeWidth="1.5" fill="none" />
                     </svg>
@@ -901,27 +901,27 @@ function InvitationContent({ guest }) {
               <div className="glass-card rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#738A7C]/20 hover:-translate-y-1 transition-transform duration-300">
                 <div className="h-48 md:h-56 bg-[#F3ECE4] relative flex items-center justify-center overflow-hidden">
                   <div className="absolute w-36 h-36 rounded-full bg-[#738A7C]/10 -bottom-10" />
-                  
+
                   <div className="w-24 h-40 z-10 relative mt-4">
                     <svg viewBox="0 0 100 150" className="w-full h-full drop-shadow">
                       {/* Pants (Quần tây lịch lãm thẳng thớm) */}
-                      <path d="M42,85 L36,138 H44 L45,85 Z" fill="#5D4E3C" />
-                      <path d="M46,85 L46,138 H54 L48,85 Z" fill="#5D4E3C" />
-                      
+                      <path d="M41,85 L39,138 H46 L47,85 Z" fill="#5D4E3C" />
+                      <path d="M53,85 L54,138 H61 L59,85 Z" fill="#5D4E3C" />
+
                       {/* Robe body (Áo dài nam ngũ thân vạt đứng tôn phom thẳng) */}
                       <path d="M35,32 Q49,29 50,29 Q51,29 65,32 L60,112 Q50,115 40,112 Z" fill="#8B6B4F" />
-                      
+
                       {/* Left Sleeve */}
                       <path d="M35,32 L22,74 Q20,77 22,79 Q24,79 26,76 L37,45 Z" fill="#8B6B4F" />
-                      
+
                       {/* Right Sleeve */}
                       <path d="M65,32 L78,74 Q80,77 78,79 Q76,79 74,76 L63,45 Z" fill="#8B6B4F" />
-                      
+
                       {/* Head & Masculine Mấn (Mấn xếp ngang cho Nam) */}
                       <circle cx="50" cy="19" r="5.5" fill="#5D4E3C" />
                       <path d="M43,15 H57 V18 H43 Z" fill="#8B6B4F" />
                       <path d="M43,16.5 H57 V18 H43 Z" fill="#DFB15B" />
-                      
+
                       {/* Diagonal Button line (Hàng khuy cài chéo truyền thống) */}
                       <path d="M50,29 L58,38 L58,112" stroke="#DFB15B" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.9" />
                       <circle cx="50" cy="31" r="1.5" fill="#DFB15B" />
@@ -974,7 +974,7 @@ function InvitationContent({ guest }) {
       ========================================== */}
       <section id="footer-map-section" className="relative z-30 px-4 py-16 md:py-24 max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 relative">
-          
+
           {/* Cột Trái: Form RSVP đăng ký */}
           <div className="glass-card rounded-2xl p-6 md:p-8 shadow-xl border-t-4 border-t-[#738A7C] bg-white/30 z-20">
             {(() => {
@@ -1027,9 +1027,9 @@ function InvitationContent({ guest }) {
           </p>
           <p className="text-[#9A8B7A] text-[10px] font-sans-modern tracking-wider uppercase mt-2">
             Made by{' '}
-            <a 
-              href="https://sennahoangphuc.vercel.app/" 
-              target="_blank" 
+            <a
+              href="https://sennahoangphuc.vercel.app/"
+              target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-[#B56543] hover:text-[#D45D3B] transition-colors underline underline-offset-4"
             >
