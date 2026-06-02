@@ -19,50 +19,46 @@ export async function GET(request) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#F7F3ED',
-          backgroundImage: 'linear-gradient(180deg, #F7F3ED 0%, #EDE6DB 100%)',
+          backgroundColor: '#1a1612',
+          backgroundImage: 'radial-gradient(ellipse at center, #2d2419 0%, #1a1612 70%)',
           fontFamily: 'system-ui, sans-serif',
         }}
       >
-        {/* Top decorative bar */}
+        {/* Top gradient bar */}
         <div
           style={{
             position: 'absolute',
             top: 0,
             left: 0,
             right: 0,
-            height: 12,
-            display: 'flex',
-          }}
-        >
-          <div style={{ flex: 1, background: '#B56543' }} />
-          <div style={{ flex: 1, background: '#D45D3B' }} />
-          <div style={{ flex: 1, background: '#738A7C' }} />
-        </div>
-
-        {/* Left decorative element */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 120,
-            left: 60,
-            width: 120,
-            height: 120,
-            borderRadius: 60,
-            background: 'linear-gradient(135deg, rgba(181, 101, 67, 0.15), rgba(115, 138, 124, 0.1))',
+            height: 6,
+            background: 'linear-gradient(90deg, #B56543, #D45D3B, #738A7C)',
           }}
         />
 
-        {/* Right decorative element */}
+        {/* Decorative circle top left */}
         <div
           style={{
             position: 'absolute',
-            bottom: 140,
-            right: 80,
-            width: 100,
-            height: 100,
-            borderRadius: 50,
-            background: 'linear-gradient(135deg, rgba(115, 138, 124, 0.12), rgba(181, 101, 67, 0.08))',
+            top: -80,
+            left: -80,
+            width: 300,
+            height: 300,
+            borderRadius: 150,
+            background: 'radial-gradient(circle, rgba(181, 101, 67, 0.3) 0%, transparent 70%)',
+          }}
+        />
+
+        {/* Decorative circle bottom right */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: -100,
+            right: -100,
+            width: 400,
+            height: 400,
+            borderRadius: 200,
+            background: 'radial-gradient(circle, rgba(115, 138, 124, 0.25) 0%, transparent 70%)',
           }}
         />
 
@@ -73,68 +69,85 @@ export async function GET(request) {
             flexDirection: 'column',
             alignItems: 'center',
             paddingHorizontal: 60,
+            zIndex: 10,
           }}
         >
-          {/* Brand name */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 20,
-              marginBottom: 30,
-            }}
-          >
-            <span style={{ color: '#B56543', fontSize: 80, fontWeight: 700 }}>HỒN</span>
-            <div
-              style={{
-                width: 4,
-                height: 50,
-                background: 'linear-gradient(180deg, #D45D3B, #738A7C)',
-                borderRadius: 2,
-              }}
-            />
-            <span style={{ color: '#8B6B4F', fontSize: 80, fontWeight: 700 }}>GỐM</span>
-          </div>
-
-          {/* Decorative line */}
-          <div
-            style={{
-              width: 280,
-              height: 3,
-              background: 'linear-gradient(90deg, transparent, #B56543, transparent)',
-              marginBottom: 30,
-            }}
-          />
-
-          {/* Invitation label */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              marginBottom: 16,
-            }}
-          >
-            <div style={{ width: 30, height: 2, background: '#9A8B7A' }} />
-            <span style={{ color: '#9A8B7A', fontSize: 22, letterSpacing: 6 }}>TRÂN TRỌNG KÍNH MỜI</span>
-            <div style={{ width: 30, height: 2, background: '#9A8B7A' }} />
-          </div>
-
-          {/* Guest name */}
-          <span style={{ color: '#5D4E3C', fontSize: 72, fontWeight: 800, marginBottom: 16 }}>{name}</span>
-
-          {/* Company */}
+          {/* Small decorative line above */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: 16,
-              marginTop: 12,
+              marginBottom: 24,
             }}
           >
-            <div style={{ width: 60, height: 1, background: '#B56543', opacity: 0.5 }} />
-            <span style={{ color: '#8B6B4F', fontSize: 28 }}>{company}</span>
-            <div style={{ width: 60, height: 1, background: '#B56543', opacity: 0.5 }} />
+            <div style={{ width: 80, height: 1, background: 'linear-gradient(90deg, transparent, #B56543)' }} />
+            <span style={{ color: '#B56543', fontSize: 24, letterSpacing: 8, fontWeight: 500 }}>THIỆP MỜI</span>
+            <div style={{ width: 80, height: 1, background: 'linear-gradient(90deg, #B56543, transparent)' }} />
+          </div>
+
+          {/* Large Brand name */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 24,
+              marginBottom: 40,
+            }}
+          >
+            <span style={{ color: '#D4A574', fontSize: 100, fontWeight: 800, letterSpacing: 8 }}>HỒN</span>
+            <div
+              style={{
+                width: 6,
+                height: 70,
+                background: 'linear-gradient(180deg, #D45D3B, #738A7C)',
+                borderRadius: 3,
+              }}
+            />
+            <span style={{ color: '#C4956A', fontSize: 100, fontWeight: 800, letterSpacing: 8 }}>GỐM</span>
+          </div>
+
+          {/* Decorative divider */}
+          <div
+            style={{
+              width: 400,
+              height: 2,
+              background: 'linear-gradient(90deg, transparent, #B56543, #D45D3B, #738A7C, transparent)',
+              marginBottom: 40,
+            }}
+          />
+
+          {/* Invitation text */}
+          <span style={{ color: '#E8D5C4', fontSize: 28, letterSpacing: 4, marginBottom: 20 }}>
+            TRÂN TRỌNG KÍNH MỜI
+          </span>
+
+          {/* Guest name - main focus */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              marginBottom: 24,
+            }}
+          >
+            <span style={{ color: '#F5E6D3', fontSize: 80, fontWeight: 800, textShadow: '0 4px 20px rgba(181, 101, 67, 0.5)' }}>
+              {name}
+            </span>
+            {company && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 16,
+                  marginTop: 12,
+                }}
+              >
+                <div style={{ width: 60, height: 1, background: 'linear-gradient(90deg, transparent, #B56543)' }} />
+                <span style={{ color: '#D4A574', fontSize: 32, fontWeight: 500 }}>{company}</span>
+                <div style={{ width: 60, height: 1, background: 'linear-gradient(90deg, #B56543, transparent)' }} />
+              </div>
+            )}
           </div>
 
           {/* Event info card */}
@@ -144,47 +157,43 @@ export async function GET(request) {
               flexDirection: 'column',
               alignItems: 'center',
               gap: 8,
-              marginTop: 30,
-              padding: 24,
-              background: 'rgba(255, 255, 255, 0.6)',
+              paddingVertical: 20,
+              paddingHorizontal: 40,
+              background: 'rgba(181, 101, 67, 0.15)',
               borderRadius: 16,
-              border: '1px solid rgba(181, 101, 67, 0.2)',
+              border: '1px solid rgba(181, 101, 67, 0.3)',
             }}
           >
-            <span style={{ color: '#738A7C', fontSize: 26, fontWeight: 600 }}>10 Tháng 10, 2026</span>
-            <span style={{ color: '#9A8B7A', fontSize: 22 }}>18:00</span>
-          </div>
-
-          {/* Quote */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 80,
-              color: '#9A8B7A',
-              fontSize: 20,
-              fontStyle: 'italic',
-              letterSpacing: 2,
-            }}
-          >
-            từ đất sét thô qua lửa nung đến men lấp lánh
+            <span style={{ color: '#E8D5C4', fontSize: 32, fontWeight: 700, letterSpacing: 2 }}>10 Tháng 10, 2026</span>
+            <span style={{ color: '#D4A574', fontSize: 26 }}>18:00</span>
           </div>
         </div>
 
-        {/* Bottom decorative bar */}
+        {/* Bottom quote */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 50,
+            color: '#8B7B6B',
+            fontSize: 22,
+            fontStyle: 'italic',
+            letterSpacing: 2,
+          }}
+        >
+          từ đất sét thô qua lửa nung đến men lấp lánh
+        </div>
+
+        {/* Bottom gradient bar */}
         <div
           style={{
             position: 'absolute',
             bottom: 0,
             left: 0,
             right: 0,
-            height: 12,
-            display: 'flex',
+            height: 6,
+            background: 'linear-gradient(90deg, #738A7C, #B56543, #D45D3B)',
           }}
-        >
-          <div style={{ flex: 1, background: '#738A7C' }} />
-          <div style={{ flex: 1, background: '#B56543' }} />
-          <div style={{ flex: 1, background: '#D45D3B' }} />
-        </div>
+        />
       </div>
     ),
     {
