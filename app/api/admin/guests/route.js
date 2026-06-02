@@ -16,7 +16,14 @@ export async function GET(request) {
 
   try {
     await connectDB();
-    const guests = await Guest.find({})
+    // Individual guests: code does NOT start with 'clb-', also exclude club members
+    const guests = await Guest.find({
+      code: { $not: /^clb-/ },
+      $or: [
+        { originalClubCode: { $exists: false } },
+        { originalClubCode: '' }
+      ]
+    })
       .sort({ rsvp: 1, updatedAt: -1 })
       .lean();
     

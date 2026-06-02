@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   const guest = await getGuestData(code);
   
   const name = guest?.name || 'Quý Khách';
-  const company = guest?.company || 'Cựu sinh viên Khóa 2020';
+  const company = guest?.company || '';
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hon-gom.vercel.app';
   const ogImageUrl = `${siteUrl}/api/og?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}`;
 

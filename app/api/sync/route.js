@@ -69,10 +69,12 @@ export async function GET() {
         await Guest.findOneAndUpdate(
           { code: autoCode },
           { 
-            name,
-            company,
-            rsvp: 'pending',
-            updatedAt: new Date()
+            $set: {
+              name,
+              company,
+              updatedAt: new Date()
+            },
+            $setOnInsert: { type: 'individual', rsvp: 'pending' }
           },
           { upsert: true, new: true }
         );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 // ============ COMPONENTS ============
 
@@ -71,6 +71,16 @@ const Icons = {
     <svg className="w-8 h-8" viewBox="0 0 64 64" fill="currentColor">
       <path d="M32 8c-8 0-14 4-16 10-2-2-4-4-8-4-6 0-10 6-8 12 2 6 8 8 14 8h32c6 0 12-2 14-8 2-6-2-12-8-12-4 0-6 2-8 4-2-6-8-10-16-10zm-4 20v20c0 2-2 4-4 4h16c-2 0-4-2-4-4V28c0-4-4-8-8-8s-8 4-8 8z"/>
     </svg>
+  ),
+  Group: () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+  ),
+  ChevronDown: () => (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+    </svg>
   )
 };
 
@@ -114,7 +124,7 @@ function StatCard({ icon, label, value, subtext, colorClass, bgClass }) {
 }
 
 // Guest Row Component
-function GuestRow({ guest, onCopy, copiedId, baseUrl }) {
+function GuestRow({ guest, onCopy, onDelete, copiedId, baseUrl }) {
   const statusConfig = {
     confirmed: { label: 'Sẽ tham dự', bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-200' },
     declined: { label: 'Không tham dự', bg: 'bg-red-100', text: 'text-red-800', border: 'border-red-200' },
@@ -179,12 +189,18 @@ function GuestRow({ guest, onCopy, copiedId, baseUrl }) {
         </p>
       </td>
       <td className="px-4 py-4 text-right">
-        <p className="text-xs text-slate-400">
-          {new Date(guest.updatedAt).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}
-        </p>
-        <p className="text-[10px] text-slate-300">
-          {new Date(guest.updatedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
-        </p>
+        <div className="flex items-center justify-end gap-2">
+          <p className="text-xs text-slate-400">
+            {new Date(guest.updatedAt).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}
+          </p>
+          <button
+            onClick={() => onDelete(guest.code, guest.name)}
+            className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition-colors opacity-0 group-hover:opacity-100"
+            title="Xóa khách mời"
+          >
+            <Icons.Trash />
+          </button>
+        </div>
       </td>
     </tr>
   );
@@ -291,6 +307,7 @@ export default function AdminPage() {
   const [password, setPassword] = useState('');
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [guests, setGuests] = useState([]);
+  const [clubs, setClubs] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterRsvp, setFilterRsvp] = useState('all');
   const [syncStatus, setSyncStatus] = useState('');
@@ -300,11 +317,19 @@ export default function AdminPage() {
   const [baseUrl, setBaseUrl] = useState('');
   const [toast, setToast] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [activeTab, setActiveTab] = useState('individual'); // 'individual' | 'club'
+  const [showClubModal, setShowClubModal] = useState(false);
 
   // Auto-detect domain on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setBaseUrl(window.location.origin);
+      // Check for tab query param
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab');
+      if (tab === 'club') {
+        setActiveTab('club');
+      }
     }
   }, []);
 
@@ -384,6 +409,24 @@ export default function AdminPage() {
     });
   };
 
+  const handleDeleteGuest = async (id, name) => {
+    if (!confirm(`Xóa "${name}" khỏi danh sách?`)) return;
+    
+    try {
+      const res = await fetch(`/api/guest/delete?code=${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      
+      if (data.success) {
+        setGuests(guests.filter(g => g._id !== id));
+        showToast(data.message, 'success');
+      } else {
+        showToast(data.error || 'Có lỗi xảy ra', 'error');
+      }
+    } catch (err) {
+      showToast('Không thể xóa khách mời.', 'error');
+    }
+  };
+
   const handleAddGuest = async (guestData) => {
     try {
       const res = await fetch('/api/import', {
@@ -404,6 +447,54 @@ export default function AdminPage() {
     }
   };
 
+  // Club functions
+  const fetchClubs = async () => {
+    try {
+      const res = await fetch('/api/guest/club');
+      const data = await res.json();
+      if (data.success) {
+        setClubs(data.clubs || []);
+      }
+    } catch (err) {
+      console.error('Failed to fetch clubs:', err);
+    }
+  };
+
+  const handleCreateClub = async (clubName) => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/guest/club', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clubName }),
+      });
+      const data = await res.json();
+      
+      if (data.success) {
+        setShowClubModal(false);
+        showToast(data.message || 'Tạo CLB thành công!', 'success');
+        // Force reload to refresh state and stay on club tab
+        window.location.href = '/?tab=club';
+        return data.guest;
+      } else {
+        showToast(data.error || 'Có lỗi xảy ra', 'error');
+        return null;
+      }
+    } catch (err) {
+      showToast('Không thể tạo CLB.', 'error');
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Load clubs when switching to club tab
+  useEffect(() => {
+    if (isAuthorized && activeTab === 'club' && clubs.length === 0) {
+      fetchClubs();
+    }
+  }, [isAuthorized, activeTab]);
+
   // Statistics
   const totalGuests = guests.length;
   const confirmedList = guests.filter(g => g.rsvp === 'confirmed');
@@ -412,8 +503,10 @@ export default function AdminPage() {
   const pendingCount = guests.filter(g => g.rsvp === 'pending').length;
   const confirmationRate = totalGuests > 0 ? Math.round(((confirmedList.length + declinedCount) / totalGuests) * 100) : 0;
 
-  // Filter guests
-  const filteredGuests = guests.filter(g => {
+  // Filter guests (only individual guests for the individual tab)
+  const filteredGuests = guests
+    .filter(g => !g.code?.startsWith('clb-') && !g.originalClubCode) // Only show true individual guests
+    .filter(g => {
     const matchesSearch = g.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          (g.company && g.company.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesFilter = filterRsvp === 'all' || g.rsvp === filterRsvp;
@@ -540,6 +633,146 @@ export default function AdminPage() {
           </div>
         )}
 
+        {/* Tab Navigation */}
+        <div className="flex gap-2 bg-white/50 backdrop-blur-sm p-1 rounded-xl w-fit">
+          <button
+            onClick={() => {
+              setActiveTab('individual');
+              window.history.replaceState({}, '', '/');
+            }}
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 ${
+              activeTab === 'individual'
+                ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md'
+                : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <Icons.Users />
+            Đối Tác Cá Nhân
+          </button>
+          <button
+            onClick={() => {
+              setActiveTab('club');
+              window.history.replaceState({}, '', '/?tab=club');
+            }}
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 ${
+              activeTab === 'club'
+                ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md'
+                : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <Icons.Group />
+            CLB / Team
+          </button>
+        </div>
+
+        {/* Club Section */}
+        {activeTab === 'club' && (
+          <div className="space-y-4">
+            <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/60 shadow-xl p-6">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <Icons.Group />
+                    Quản Lý Thư Mời CLB
+                  </h3>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Tạo thư mời chung cho CLB/Team. Người nhận sẽ tự điền tên và team của mình.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowClubModal(true)}
+                  className="px-4 py-2.5 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white text-sm font-medium rounded-xl shadow-md transition-all flex items-center gap-2"
+                >
+                  <Icons.Plus />
+                  Tạo CLB Mới
+                </button>
+              </div>
+            </div>
+
+            {/* Club List */}
+            {clubs.length > 0 ? (
+              <div className="space-y-4">
+                {clubs.map((club) => (
+                  <div key={club.code} className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/60 shadow-lg overflow-hidden transition-all">
+                    <div className="p-5">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center text-white font-bold shadow-md">
+                            {club.name.charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-slate-800">{club.name}</h4>
+                            <p className="text-xs text-slate-500">{club.clubName}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">
+                            {club.guestsCount || 0} đăng ký
+                          </span>
+                          <button
+                            onClick={() => handleCopyLink(club.code)}
+                            className={`p-2 rounded-lg transition-all ${
+                              copiedId === club.code
+                                ? 'bg-emerald-500 text-white'
+                                : 'bg-[#B2533E] text-white hover:bg-[#994331]'
+                            }`}
+                            title="Sao chép link"
+                          >
+                            {copiedId === club.code ? <Icons.Check /> : <Icons.Copy />}
+                          </button>
+                          <button
+                            onClick={() => {
+                              if (confirm(`Xóa CLB "${club.name}"?`)) {
+                                fetch(`/api/guest/club/${club.code}`, { method: 'DELETE' })
+                                  .then(res => res.json())
+                                  .then(data => {
+                                    if (data.success) {
+                                      setClubs(clubs.filter(c => c.code !== club.code));
+                                      showToast('Đã xóa CLB', 'success');
+                                    } else {
+                                      showToast(data.error || 'Không thể xóa CLB', 'error');
+                                    }
+                                  })
+                                  .catch(() => showToast('Lỗi kết nối', 'error'));
+                              }
+                            }}
+                            className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition-colors"
+                            title="Xóa CLB"
+                          >
+                            <Icons.Trash />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="mt-4 flex items-center gap-2">
+                        <input
+                          type="text"
+                          readOnly
+                          value={`${baseUrl}/invitation/${club.code}`}
+                          className="flex-1 text-xs font-mono bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 truncate"
+                        />
+                      </div>
+                    </div>
+                    
+                    {/* Expandable Guest List */}
+                    <ClubGuests clubCode={club.code} baseUrl={baseUrl} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/60 shadow-xl p-12 text-center">
+                <div className="text-slate-400 flex flex-col items-center">
+                  <Icons.Group />
+                  <p className="mt-2 text-sm font-medium">Chưa có CLB nào</p>
+                  <p className="text-xs mt-1">Tạo CLB mới để bắt đầu</p>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Individual Section */}
+        {activeTab === 'individual' && (
+          <>
         {/* Stats Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard
@@ -633,6 +866,7 @@ export default function AdminPage() {
                       key={guest._id}
                       guest={guest}
                       onCopy={handleCopyLink}
+                      onDelete={handleDeleteGuest}
                       copiedId={copiedId}
                       baseUrl={baseUrl}
                     />
@@ -668,6 +902,8 @@ export default function AdminPage() {
         <footer className="text-center py-6 text-xs text-slate-400 font-medium">
           <p>© 2026 Ban Tổ Chức Chương Trình Nghệ Thuật Hồn Gốm</p>
         </footer>
+          </>
+        )}
       </main>
 
       {/* Add Guest Modal */}
@@ -677,8 +913,173 @@ export default function AdminPage() {
         onAdd={handleAddGuest}
       />
 
+      {/* Create Club Modal */}
+      <ClubModal
+        isOpen={showClubModal}
+        onClose={() => setShowClubModal(false)}
+        onCreate={handleCreateClub}
+        loading={loading}
+      />
+
       {/* Toast */}
       {toast && <Toast {...toast} onClose={() => setToast(null)} />}
+    </div>
+  );
+}
+
+// Club Guests Component - Shows registered guests for a club
+function ClubGuests({ clubCode, baseUrl }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [guests, setGuests] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [copiedId, setCopiedId] = useState('');
+
+  const fetchGuests = async () => {
+    if (isOpen) return;
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/guest/club/${clubCode}`);
+      const data = await res.json();
+      if (data.success) {
+        setGuests(data.guests);
+      }
+    } catch (err) {
+      console.error('Failed to fetch club guests:', err);
+    }
+    setLoading(false);
+  };
+
+  const handleCopyLink = (code) => {
+    navigator.clipboard.writeText(`${baseUrl}/invitation/${code}`);
+    setCopiedId(code);
+    setTimeout(() => setCopiedId(''), 2000);
+  };
+
+  return (
+    <div className="border-t border-slate-100">
+      <button
+        onClick={() => {
+          fetchGuests();
+          setIsOpen(!isOpen);
+        }}
+        className="w-full px-5 py-3 text-sm text-slate-600 hover:bg-slate-50 flex items-center justify-between transition-colors"
+      >
+        <span className="flex items-center gap-2">
+          <Icons.ChevronDown className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+          Xem danh sách đăng ký
+        </span>
+        <span className="text-xs bg-slate-200 px-2 py-1 rounded-full">{guests.length}</span>
+      </button>
+
+      {isOpen && (
+        <div className="px-5 pb-5">
+          {loading ? (
+            <div className="text-center py-4 text-slate-400">
+              <Icons.Loading /> Đang tải...
+            </div>
+          ) : guests.length === 0 ? (
+            <div className="text-center py-6 text-slate-400 text-sm">
+              <p>Chưa có ai đăng ký qua link CLB này</p>
+              <p className="text-xs mt-1">Gửi link bên dưới để thu hút đăng ký</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {guests.map((guest) => (
+                <div key={guest._id} className="flex items-center justify-between bg-slate-50 rounded-lg px-4 py-3">
+                  <div>
+                    <p className="font-medium text-slate-800">{guest.name}</p>
+                    <p className="text-xs text-slate-500">{guest.company || guest.email || guest.phone}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                      guest.rsvp === 'confirmed' ? 'bg-emerald-100 text-emerald-700' :
+                      guest.rsvp === 'declined' ? 'bg-red-100 text-red-700' :
+                      'bg-slate-200 text-slate-600'
+                    }`}>
+                      {guest.rsvp === 'confirmed' ? 'Đã xác nhận' :
+                       guest.rsvp === 'declined' ? 'Từ chối' : 'Chờ xác nhận'}
+                    </span>
+                    <button
+                      onClick={() => handleCopyLink(guest.code)}
+                      className={`p-1.5 rounded-lg transition-all ${
+                        copiedId === guest.code
+                          ? 'bg-emerald-500 text-white'
+                          : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                      }`}
+                      title="Sao chép link"
+                    >
+                      {copiedId === guest.code ? <Icons.Check /> : <Icons.Copy />}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Club Modal Component
+function ClubModal({ isOpen, onClose, onCreate, loading }) {
+  const [clubName, setClubName] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!clubName.trim()) return;
+    
+    await onCreate(clubName.trim());
+    setClubName('');
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+      <div 
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-scale-in"
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="bg-gradient-to-r from-orange-500 to-rose-500 p-6 text-white">
+          <h3 className="text-xl font-bold flex items-center gap-2">
+            <Icons.Group />
+            Tạo Thư Mời CLB
+          </h3>
+          <p className="text-sm text-white/80 mt-1">Nhập tên CLB để tạo thư mời chung</p>
+        </div>
+        <div className="p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Tên CLB *</label>
+              <input
+                type="text"
+                value={clubName}
+                onChange={e => setClubName(e.target.value)}
+                placeholder="VD: Muối Gốm, Team A, CLB 2020..."
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 transition-all bg-slate-50/50"
+                required
+              />
+            </div>
+            <div className="flex gap-3 pt-4">
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 px-4 py-3 border border-slate-300 text-slate-600 rounded-xl font-medium hover:bg-slate-50 transition-colors"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={loading || !clubName.trim()}
+                className="flex-1 px-4 py-3 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-xl font-medium hover:from-orange-600 hover:to-rose-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20"
+              >
+                {loading ? <><Icons.Loading /> Đang tạo...</> : <><Icons.Plus /> Tạo CLB</>}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }

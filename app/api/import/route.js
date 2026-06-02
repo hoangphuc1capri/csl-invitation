@@ -29,10 +29,13 @@ export async function POST(request) {
         await Guest.findOneAndUpdate(
           { code: item.code.trim() },
           { 
-            name: item.name.trim(),
-            company: item.company?.trim() || '',
-            email: item.email?.trim() || '',
-            phone: item.phone?.trim() || ''
+            $set: {
+              name: item.name.trim(),
+              company: item.company?.trim() || '',
+              email: item.email?.trim() || '',
+              phone: item.phone?.trim() || ''
+            },
+            $setOnInsert: { type: 'individual', rsvp: 'pending' }
           },
           { upsert: true, new: true }
         );

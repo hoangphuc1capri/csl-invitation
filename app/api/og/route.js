@@ -7,7 +7,7 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   
   const name = searchParams.get('name') || 'Quý Khách';
-  const company = searchParams.get('company') || 'Cựu sinh viên Khóa 2020';
+  const company = searchParams.get('company') || '';
 
   return new ImageResponse(
     (
