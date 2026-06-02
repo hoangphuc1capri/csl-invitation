@@ -2,21 +2,65 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
 
+// Hàm tải phông chữ động từ Google Fonts, subset hóa ký tự để đạt hiệu năng tải nhanh nhất
+async function loadGoogleFont(fontFamily, text) {
+  try {
+    const url = `https://fonts.googleapis.com/css2?family=${fontFamily}&text=${encodeURIComponent(text)}`;
+    
+    const css = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36',
+      },
+    }).then((res) => res.text());
+
+    const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/) 
+                   || css.match(/src: url\((.+)\)/);
+
+    if (resource && resource[1]) {
+      const response = await fetch(resource[1]);
+      if (response.ok) {
+        return await response.arrayBuffer();
+      }
+    }
+  } catch (err) {
+    console.error(`Không thể tải phông chữ ${fontFamily}:`, err);
+  }
+  return null;
+}
+
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const name = searchParams.get('name') || 'Quý Khách';
-    const company = searchParams.get('company') || 'Cựu sinh viên';
 
-    // Tải phông chữ serif Cormorant Garamond để hiển thị tên trang trọng
-    const fontSerif = await fetch(
-      new URL('https://fonts.gstatic.com/s/cormorantgaramond/v16/co3bmX5slLd8J-pYNPIdFLUpasXuy7SJDg.ttf')
-    ).then((res) => res.arrayBuffer());
+    const options = {
+      width: 1200,
+      height: 630,
+    };
 
-    // Tải phông chữ sans-serif Quicksand làm phông chữ cơ bản của dự án
-    const fontSans = await fetch(
-      new URL('https://fonts.gstatic.com/s/quicksand/v30/6xKtdSZaM9iEnyLH_Z7Vglv9.ttf')
-    ).then((res) => res.arrayBuffer());
+    // Tối ưu hóa chuỗi ký tự cần tải phông chữ (chỉ tải các chữ có xuất hiện trên thiệp)
+    const serifText = `HỒN GỐM Kính gửi: ${name}`;
+    const sansText = `THƯ MỜI SỰ KIỆN`;
+
+    const [serifBuffer, sansBuffer] = await Promise.all([
+      loadGoogleFont('Cormorant Garamond', serifText),
+      loadGoogleFont('Quicksand', sansText),
+    ]);
+
+    if (serifBuffer && sansBuffer) {
+      options.fonts = [
+        {
+          name: 'Cormorant Garamond',
+          data: serifBuffer,
+          style: 'normal',
+        },
+        {
+          name: 'Quicksand',
+          data: sansBuffer,
+          style: 'normal',
+        },
+      ];
+    }
 
     return new ImageResponse(
       (
@@ -29,23 +73,11 @@ export async function GET(request) {
             alignItems: 'center',
             justifyContent: 'space-between',
             backgroundColor: '#FDFBF7',
-            padding: '50px 70px',
+            padding: '60px 80px',
             position: 'relative',
-            fontFamily: 'Quicksand, sans-serif',
           }}
         >
-          {/* Họa tiết lưới gốm chìm mộc mạc phía sau nền thiệp */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              opacity: 0.05,
-              backgroundImage: 'radial-gradient(#8B6B4F 1px, transparent 1px)',
-              backgroundSize: '24px 24px',
-            }}
-          />
-
-          {/* Khung viền chỉ đôi tinh xảo màu đất nung */}
+          {/* Khung viền chỉ đôi đất nung nghệ thuật */}
           <div
             style={{
               position: 'absolute',
@@ -54,6 +86,7 @@ export async function GET(request) {
               left: '25px',
               right: '25px',
               border: '1px solid rgba(181, 101, 67, 0.15)',
+              display: 'flex',
             }}
           />
           <div
@@ -64,15 +97,16 @@ export async function GET(request) {
               left: '30px',
               right: '30px',
               border: '2px solid rgba(181, 101, 67, 0.35)',
+              display: 'flex',
             }}
           />
 
-          {/* Khối nội dung thư mời bên trái */}
+          {/* Cột Trái: Chỉ hiển thị nhãn Sự kiện, Tên dự án "HỒN GỐM" và Tên khách mời */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '58%',
+              width: '60%',
               height: '100%',
               justifyContent: 'center',
               zIndex: 10,
@@ -80,77 +114,57 @@ export async function GET(request) {
           >
             <span
               style={{
-                fontSize: '13px',
+                fontSize: '14px',
                 fontWeight: 700,
-                letterSpacing: '0.3em',
+                letterSpacing: '0.4em',
                 color: '#B56543',
-                marginBottom: '12px',
+                marginBottom: '20px',
                 textTransform: 'uppercase',
+                fontFamily: 'Quicksand, sans-serif',
               }}
             >
-              Lời Mời Trân Trọng • Sự Kiện Hồn Gốm
+              Thư Mời Sự Kiện
             </span>
 
             <h1
               style={{
-                fontSize: '44px',
-                fontWeight: 600,
-                color: '#5D4E3C',
-                lineHeight: '1.2',
-                margin: '0 0 6px 0',
+                fontSize: '68px',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                color: '#8B6B4F',
+                margin: '0 0 20px 0',
                 fontFamily: 'Cormorant Garamond, serif',
-                textOverflow: 'ellipsis',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
+                textTransform: 'uppercase',
+              }}
+            >
+              HỒN GỐM
+            </h1>
+
+            {/* Đường gạch ngang tối giản phân tách màu men ngọc */}
+            <div
+              style={{
+                width: '60px',
+                height: '2px',
+                backgroundColor: '#738A7C',
+                marginBottom: '25px',
+              }}
+            />
+
+            <p
+              style={{
+                fontSize: '32px',
+                fontWeight: 400,
+                color: '#5D4E3C',
+                margin: 0,
+                fontFamily: 'Cormorant Garamond, serif',
+                fontStyle: 'italic',
               }}
             >
               Kính gửi: {name}
-            </h1>
-
-            <span
-              style={{
-                fontSize: '16px',
-                color: '#8B6B4F',
-                fontStyle: 'italic',
-                marginBottom: '35px',
-                textOverflow: 'ellipsis',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {company}
-            </span>
-
-            {/* Chi tiết sự kiện với đường chỉ phân tách màu men xanh ngọc */}
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                borderLeft: '3px solid #738A7C',
-                paddingLeft: '20px',
-                gap: '8px',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                <span style={{ fontSize: '14px', fontWeight: 700, color: '#5D4E3C' }}>⏱ THỜI GIAN:</span>
-                <span style={{ fontSize: '14px', color: '#8B6B4F', marginLeft: '8px' }}>
-                  18:00 • Thứ Sáu, Ngày 03/07/2026
-                </span>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '14px', fontWeight: 700, color: '#5D4E3C' }}>📍 ĐỊA ĐIỂM:</span>
-                <span style={{ fontSize: '13px', color: '#8B6B4F', marginTop: '3px', lineHeight: '1.4' }}>
-                  Tầng 4, Đại học Kinh tế - Tài chính UEF
-                  <br />
-                  <span style={{ fontSize: '11px', color: '#9A8B7A' }}>
-                    Cơ sở 161 Điện Biên Phủ, Phường Gia Định, TPHCM
-                  </span>
-                </span>
-              </div>
-            </div>
+            </p>
           </div>
 
-          {/* Mô hình bình gốm Ombre nhạt vẽ vàng bên phải */}
+          {/* Cột Phải: Hình vẽ bình gốm phẳng Ombre xanh ngọc nhạt nhã nhặn */}
           <div
             style={{
               display: 'flex',
@@ -164,32 +178,23 @@ export async function GET(request) {
             <svg
               viewBox="0 0 100 150"
               style={{
-                width: '190px',
-                height: '285px',
-                filter: 'drop-shadow(0px 12px 20px rgba(107,179,164,0.15))',
+                width: '200px',
+                height: '300px',
               }}
             >
-              <defs>
-                {/* Dải gradient xanh ngọc nhạt chuyển tiếp beige sữa đồng bộ */}
-                <linearGradient id="softJadeOmbre" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#F4EFE2" />
-                  <stop offset="25%" stopColor="#ECE0CC" />
-                  <stop offset="50%" stopColor="#BCE4DB" />
-                  <stop offset="80%" stopColor="#96D4C7" />
-                  <stop offset="100%" stopColor="#6BB3A4" />
-                </linearGradient>
-              </defs>
-
+              {/* Bóng đổ gốm */}
               <ellipse cx="50" cy="142" rx="20" ry="4" fill="#8B6B4F" opacity="0.12" />
 
-              {/* Thân bình dáng cao thon mượt mà */}
+              {/* Thân bình dáng cao màu xanh ngọc nhạt phẳng */}
               <path
                 d="M38,135 Q34,135 34,125 Q34,105 45,95 Q56,85 58,72 Q60,54 55,42 L52,24 L48,24 L45,42 Q40,54 42,72 Q44,85 55,95 Q66,105 66,125 Q66,135 62,135 Z"
-                fill="url(#softJadeOmbre)"
+                fill="#6BB3A4"
               />
 
+              {/* Miệng bình màu kem */}
               <ellipse cx="50" cy="24" rx="14" ry="4" fill="#F4EFE2" stroke="#32685E" strokeWidth="1" />
 
+              {/* Họa tiết cổ */}
               <path
                 d="M37,118 Q50,122 63,118"
                 stroke="#32685E"
@@ -205,7 +210,7 @@ export async function GET(request) {
                 opacity="0.5"
               />
 
-              {/* Hoa văn sen cổ trang nhã */}
+              {/* Hoa văn sen vẽ vàng kim phẳng */}
               <path
                 d="M50,88 Q57,98 50,108 Q43,98 50,88 Z"
                 fill="#D6AA5F"
@@ -224,25 +229,10 @@ export async function GET(request) {
           </div>
         </div>
       ),
-      {
-        width: 1200,
-        height: 630,
-        fonts: [
-          {
-            name: 'Cormorant Garamond',
-            data: fontSerif,
-            style: 'normal',
-          },
-          {
-            name: 'Quicksand',
-            data: fontSans,
-            style: 'normal',
-          },
-        ],
-      }
+      options
     );
   } catch (error) {
-    console.error('Lỗi khi sinh ảnh Open Graph:', error);
+    console.error('Lỗi khi sinh ảnh Open Graph tối giản:', error);
     return new Response('Lỗi hệ thống khi tải hình ảnh xem trước.', { status: 500 });
   }
 }
