@@ -27,10 +27,10 @@ const GuestSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Fix: In development, delete cached model so schema changes take effect after hot reload
-if (process.env.NODE_ENV === 'development' && mongoose.models.Guest) {
+// Fix: Delete cached model to prevent OverwriteModelError
+if (mongoose.models.Guest) {
   delete mongoose.models.Guest;
 }
-const Guest = mongoose.model('Guest', GuestSchema) as typeof mongoose.models.Guest;
+const Guest = mongoose.model('Guest', GuestSchema);
 
 export default Guest;
