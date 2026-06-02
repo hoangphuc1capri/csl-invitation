@@ -227,7 +227,7 @@ function FireEmbers() {
 }
 
 // ==========================================
-// THIẾT KẾ MẪU BÌNH GỐM LIỀN KHỐI - MEN ĐỎ GẠCH CỔ KÍNH
+// THIẾT KẾ MẪU BÌNH GỐM LIỀN KHỐI - MEN OMBRE XANH NGỌC NHẠT & BEIGE SỮA
 // ==========================================
 
 function ProceduralVase({ vaseRef, materialRef }) {
@@ -238,10 +238,19 @@ function ProceduralVase({ vaseRef, materialRef }) {
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
     
-    ctx.fillStyle = '#8C2D19'; 
+    // ĐÃ CẬP NHẬT: Dải màu Ombre xanh ngọc nhạt dịu và mượt mà hơn
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0.0, '#F4EFE2'); // Màu kem nhạt/beige sữa mềm mại ở miệng bình
+    gradient.addColorStop(0.25, '#ECE0CC'); // Beige cát chuyển tiếp
+    gradient.addColorStop(0.50, '#BCE4DB'); // Sắc xanh ngọc nhạt thanh thoát dịu mát
+    gradient.addColorStop(0.80, '#96D4C7'); // Ngọc lam pastel thanh tao
+    gradient.addColorStop(1.0, '#6BB3A4'); // Màu xanh ngọc nhạt nhẹ nhàng lắng sâu ở đáy
+    
+    ctx.fillStyle = gradient; 
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     
-    ctx.strokeStyle = '#571407';
+    // Cập nhật đường vân họa tiết màu lục ngọc nhạt nhã nhặn
+    ctx.strokeStyle = '#32685E';
     ctx.lineWidth = 4;
     
     const borderY = [40, 120, 190, 270, 360, 450];
@@ -254,7 +263,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
     
     for (let x = 40; x < canvas.width; x += 100) {
       for (let y = 80; y < 450; y += 150) {
-        ctx.fillStyle = '#D45D3B';
+        ctx.fillStyle = '#D6AA5F'; // Vàng nhạt vẽ cánh hoa tinh xảo
         ctx.beginPath();
         ctx.moveTo(x, y - 20);
         ctx.quadraticCurveTo(x + 18, y, x, y + 20);
@@ -262,7 +271,7 @@ function ProceduralVase({ vaseRef, materialRef }) {
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#DFB15B';
+        ctx.fillStyle = '#F4EFE2';
         ctx.beginPath();
         ctx.arc(x, y + 2, 4, 0, Math.PI * 2);
         ctx.fill();
@@ -369,7 +378,7 @@ function SceneController() {
     const transitionVal = { progress: 0 };
 
     // ĐIỀU KHIỂN KHÔNG GIAN BẰNG CAMERA - KHÔNG DỊCH CHUYỂN CONTAINER HTML
-    // Phân đoạn 1: Hero (Bình ở giữa)
+    // Phân đoạn 1: Hero (Bình gốm ở giữa, dạng đất nung mộc)
     tl.to(camera.position, { x: 0, y: 0.8, z: isMobile ? 5.5 : 4.2, duration: 1 }, 0)
       .to(vaseRef.current.rotation, { y: Math.PI, duration: 1 }, 0)
       .call(() => {
@@ -383,24 +392,26 @@ function SceneController() {
         }
       }, null, 0);
 
-    // Phân đoạn 2: Thời gian & Địa điểm (Dịch camera sang phải -> Bình gốm xuất hiện bên trái)
-    tl.to(camera.position, { x: isMobile ? 0 : 2.0, y: 0.2, z: isMobile ? 6 : 5.0, duration: 1 }, 1)
+    // Phân đoạn 2: Thời gian & Địa điểm (Bình gốm dịch sang trái tối đa - giãn cách xa text)
+    tl.to(camera.position, { x: isMobile ? 0 : 2.8, y: 0.2, z: isMobile ? 6 : 5.0, duration: 1 }, 1)
       .to(vaseRef.current.rotation, { y: Math.PI * 2, duration: 1 }, 1);
 
-    // Phân đoạn 3: Timeline & Nung gốm (Dịch camera sang trái -> Bình gốm xuất hiện bên phải)
-    tl.to(camera.position, { x: isMobile ? 0 : -2.0, y: 0, z: isMobile ? 5 : 5.2, duration: 1.5 }, 2)
-      .to(vaseRef.current.rotation, { y: Math.PI * 4, duration: 1.5 }, 2)
-      .to(materialRef.current.color, { r: 1, g: 1, b: 1, duration: 1.5 }, 2)
+    // Phân đoạn 3: Timeline (Bình gốm dịch sang phải tối đa - giãn cách xa text)
+    tl.to(camera.position, { x: isMobile ? 0 : -2.8, y: 0, z: isMobile ? 5 : 5.2, duration: 1.5 }, 2)
+      .to(vaseRef.current.rotation, { y: Math.PI * 4, duration: 1.5 }, 2);
+
+    // Quá trình hóa men được lùi trễ hơn (Bắt đầu tại mốc 2.6)
+    tl.to(materialRef.current.color, { r: 1, g: 1, b: 1, duration: 1.1 }, 2.6)
       .to(materialRef.current, { 
         roughness: 0.05, 
         clearcoat: 1.0, 
         clearcoatRoughness: 0.05, 
         metalness: 0.04, 
-        duration: 1.5 
-      }, 2)
+        duration: 1.1 
+      }, 2.6)
       .to(transitionVal, {
         progress: 1.0,
-        duration: 1.5,
+        duration: 1.1,
         onUpdate: () => {
           if (
             materialRef.current && 
@@ -410,15 +421,15 @@ function SceneController() {
             materialRef.current.userData.shader.uniforms.uTransition.value = transitionVal.progress;
           }
         }
-      }, 2);
+      }, 2.6);
 
-    // Phân đoạn 4: Dresscode (Dịch camera sang phải -> Bình gốm xuất hiện bên trái)
-    tl.to(camera.position, { x: isMobile ? 0 : 2.0, y: 0, z: isMobile ? 5.5 : 5.0, duration: 1 }, 3.5)
-      .to(vaseRef.current.rotation, { y: Math.PI * 5.5, x: 0, duration: 1 }, 3.5);
+    // Phân đoạn 4: Dresscode (Bình gốm dịch sang trái tối đa - giãn cách xa text)
+    tl.to(camera.position, { x: isMobile ? 0 : 2.8, y: 0, z: isMobile ? 5.5 : 5.0, duration: 1 }, 3.7)
+      .to(vaseRef.current.rotation, { y: Math.PI * 5.5, x: 0, duration: 1 }, 3.7);
 
     // Phân đoạn 5: Đưa bình gốm về chính giữa 2 thẻ RSVP & Share đầy duyên dáng
-    tl.to(camera.position, { x: 0, y: isMobile ? -0.7 : -0.2, z: isMobile ? 6.2 : 5.5, duration: 1.2, ease: "power2.out" }, 4.5)
-      .to(vaseRef.current.rotation, { y: Math.PI * 7.5, duration: 1.2, ease: "power2.out" }, 4.5);
+    tl.to(camera.position, { x: 0, y: isMobile ? -0.7 : -0.2, z: isMobile ? 6.2 : 5.5, duration: 1.2, ease: "power2.out" }, 4.7)
+      .to(vaseRef.current.rotation, { y: Math.PI * 7.5, duration: 1.2, ease: "power2.out" }, 4.7);
 
     return () => tl.kill();
   }, [camera, isMobile]);
@@ -667,7 +678,7 @@ function InvitationContent({ guest }) {
     <div className="relative w-full bg-[#F7F3ED] overflow-hidden scroll-container" ref={containerRef}>
       <div className="ceramic-texture-overlay" />
 
-      {/* DYNAMIC STORYTELLING 3D WEBGL VASE (CONTAINER LUÔN CỐ ĐỊNH, KHÔNG DỊCH CHUYỂN BẰNG CSS) */}
+      {/* DYNAMIC STORYTELLING 3D WEBGL VASE */}
       <div id="persistent-vase-container" className="fixed inset-0 z-0 pointer-events-none w-full h-full">
         <Canvas shadows dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
           <Suspense fallback={null}>
@@ -786,7 +797,7 @@ function InvitationContent({ guest }) {
           SECTION 3: TIMELINE CHƯƠNG TRÌNH (PHẦN 2)
       ========================================== */}
       <section id="section-3" className="min-h-screen w-full flex items-center justify-center relative z-10 px-6 py-12 md:py-24">
-        {/* Điểm neo chuyển màu gốm sang đỏ gạch trên Scroll */}
+        {/* Điểm neo chuyển màu gốm sang men ngọc ombre trên Scroll */}
         <div id="timeline-anchor" className="absolute top-0 left-0 w-1 h-1 pointer-events-none" />
 
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 md:gap-12 max-w-7xl w-full items-center">
@@ -894,8 +905,8 @@ function InvitationContent({ guest }) {
                   <div className="w-24 h-40 z-10 relative mt-4">
                     <svg viewBox="0 0 100 150" className="w-full h-full drop-shadow">
                       {/* Pants (Quần tây lịch lãm thẳng thớm) */}
-                      <path d="M43,85 L43,138 H48 L48,85 Z" fill="#5D4E3C" />
-                      <path d="M52,85 L52,138 H57 L57,85 Z" fill="#5D4E3C" />
+                      <path d="M42,85 L36,138 H44 L45,85 Z" fill="#5D4E3C" />
+                      <path d="M46,85 L46,138 H54 L48,85 Z" fill="#5D4E3C" />
                       
                       {/* Robe body (Áo dài nam ngũ thân vạt đứng tôn phom thẳng) */}
                       <path d="M35,32 Q49,29 50,29 Q51,29 65,32 L60,112 Q50,115 40,112 Z" fill="#8B6B4F" />
@@ -941,12 +952,12 @@ function InvitationContent({ guest }) {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm animate-pulse" style={{ backgroundColor: '#8C2D19' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Men đỏ gạch / Brick Red</span>
+                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm animate-pulse" style={{ backgroundColor: '#5CA393' }} />
+                  <span className="text-[11px] font-bold text-[#5D4E3C]">Ombre Xanh ngọc / Jade Green</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#738A7C' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Xanh men ngọc / Sage Green</span>
+                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#E8DCC4' }} />
+                  <span className="text-[11px] font-bold text-[#5D4E3C]">Beige hoàng kim / Gold Beige</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#F7F3ED' }} />
@@ -1012,7 +1023,10 @@ function InvitationContent({ guest }) {
         {/* Chân trang tích hợp bản quyền & Portfolio */}
         <footer className="mt-24 text-center pb-8 z-30 relative">
           <p className="text-[#9A8B7A] text-xs font-sans-modern tracking-widest uppercase">
-          Made by{' '}
+            © 2026 Hồn Gốm. Designed with ❤️
+          </p>
+          <p className="text-[#9A8B7A] text-[10px] font-sans-modern tracking-wider uppercase mt-2">
+            Made by{' '}
             <a 
               href="https://sennahoangphuc.vercel.app/" 
               target="_blank" 
@@ -1022,7 +1036,6 @@ function InvitationContent({ guest }) {
               sennahoangphuc
             </a>
           </p>
-         
         </footer>
       </section>
     </div>
