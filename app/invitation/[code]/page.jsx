@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   
   const name = guest?.name || 'Quý Khách';
   const company = guest?.company || '';
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://csl-invitation.vercel.app';
+  const siteUrl = 'https://csl-invitation.vercel.app';
   const ogImageUrl = `${siteUrl}/api/og?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}`;
 
   return {
