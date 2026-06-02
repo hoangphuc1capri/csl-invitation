@@ -24,18 +24,41 @@ export async function generateMetadata({ params }) {
   const name = guest?.name || 'Quý Khách';
   const company = guest?.company || '';
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://csl-invitation.vercel.app';
-  
+
+  // THUẬT TOÁN TỰ ĐỘNG TÁCH CHUỖI THÔNG MINH
+  // Nếu trường "company" trống nhưng trường "name" chứa dấu gạch ngang (VD: "Anh Hà Thiên Bảo - Cựu sinh viên..."),
+  // hệ thống sẽ tự động tách tên riêng và chức danh ra làm 2 biến riêng biệt để hiển thị cân đối trên thiệp.
+  let displayName = name;
+  let displayCompany = company;
+
+  if (!displayCompany && displayName.includes(' - ')) {
+    const parts = displayName.split(' - ');
+    displayName = parts[0].trim();
+    displayCompany = parts.slice(1).join(' - ').trim();
+  }
+
+  // Nếu sau khi xử lý vẫn không có thông tin đơn vị, sử dụng giá trị mặc định nhã nhặn
+  if (!displayCompany) {
+    displayCompany = '';
+  }
+
   // Sử dụng dấu thời gian cập nhật để xóa cache hình ảnh cũ trên Zalo/Facebook khi thông tin thay đổi
   const version = guest?.updatedAt ? new Date(guest.updatedAt).getTime() : Date.now();
-  const ogImageUrl = `${siteUrl}/api/og?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}&v=${version}`;
+  const ogImageUrl = `${siteUrl}/api/og?name=${encodeURIComponent(displayName)}&company=${encodeURIComponent(displayCompany)}&v=${version}`;
 
   return {
-    title: `Hồn Gốm - Lời mời dành cho ${name}`,
-    description: `Trân trọng kính mời ${name} ${company ? `(${company})` : ''} đến với sự kiện Hồn Gốm tại UEF.`,
+    title: `Hồn Gốm - Lời mời dành cho ${displayName}`,
+    description: `Trân trọng kính mời ${displayName} ${displayCompany ? `(${displayCompany})` : ''} đến với sự kiện Hồn Gốm tại UEF.`,
     metadataBase: new URL(siteUrl),
+    
+    // ĐÃ SỬA LỖI: Bổ sung fb:app_id hợp lệ cho Facebook Crawler
+    facebook: {
+      appId: process.env.NEXT_PUBLIC_FB_APP_ID || '966242223397117', 
+    },
+    
     openGraph: {
-      title: `Hồn Gốm - Thư Mời Kính Gửi ${name}`,
-      description: `Trân trọng kính mời ${name} ${company ? `(${company})` : ''} đến với sự kiện Hồn Gốm`,
+      title: `Hồn Gốm - Thư Mời ${displayName}`,
+      description: `Trân trọng kính mời ${displayName} ${displayCompany ? `(${displayCompany})` : ''} đến với sự kiện Hồn Gốm`,
       url: `${siteUrl}/invitation/${code}`,
       siteName: 'Hồn Gốm',
       images: [
@@ -43,7 +66,7 @@ export async function generateMetadata({ params }) {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `Hồn Gốm Invitation for ${name}`,
+          alt: `Hồn Gốm Invitation Card for ${displayName}`,
           type: 'image/png',
         },
       ],
@@ -52,8 +75,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Hồn Gốm - Thư Mời Kính Gửi ${name}`,
-      description: `Trân trọng kính mời ${name} ${company ? `(${company})` : ''} đến với sự kiện Hồn Gốm`,
+      title: `Hồn Gốm - Thư Mời ${displayName}`,
+      description: `Trân trọng kính mời ${displayName} ${displayCompany ? `(${displayCompany})` : ''} đến với sự kiện Hồn Gốm`,
       images: [ogImageUrl],
     },
     robots: {
