@@ -393,11 +393,11 @@ function SceneController() {
       }, null, 0);
 
     // Phân đoạn 2: Thời gian & Địa điểm (Bình gốm dịch sang trái tối đa - giãn cách xa text)
-    tl.to(camera.position, { x: isMobile ? 0 : 2.8, y: 0.2, z: isMobile ? 6 : 5.0, duration: 1 }, 1)
+    tl.to(camera.position, { x: isMobile ? -3.5 : 2.8, y: 0.2, z: isMobile ? 7.5 : 5.0, duration: 1 }, 1)
       .to(vaseRef.current.rotation, { y: Math.PI * 2, duration: 1 }, 1);
 
     // Phân đoạn 3: Timeline (Bình gốm dịch sang phải tối đa - giãn cách xa text)
-    tl.to(camera.position, { x: isMobile ? 0 : -2.8, y: 0, z: isMobile ? 5 : 5.2, duration: 1.5 }, 2)
+    tl.to(camera.position, { x: isMobile ? 3.5 : -2.8, y: 0, z: isMobile ? 7.5 : 5.2, duration: 1.5 }, 2)
       .to(vaseRef.current.rotation, { y: Math.PI * 4, duration: 1.5 }, 2);
 
     // Quá trình hóa men được lùi trễ hơn (Bắt đầu tại mốc 2.6)
@@ -424,7 +424,7 @@ function SceneController() {
       }, 2.6);
 
     // Phân đoạn 4: Dresscode (Bình gốm dịch sang trái tối đa - giãn cách xa text)
-    tl.to(camera.position, { x: isMobile ? 0 : 2.8, y: 0, z: isMobile ? 5.5 : 5.0, duration: 1 }, 3.7)
+    tl.to(camera.position, { x: isMobile ? -3.5 : 2.8, y: 0, z: isMobile ? 7.5 : 5.0, duration: 1 }, 3.7)
       .to(vaseRef.current.rotation, { y: Math.PI * 5.5, x: 0, duration: 1 }, 3.7);
 
     // Phân đoạn 5: Đưa bình gốm về chính giữa 2 thẻ RSVP & Share đầy duyên dáng
@@ -697,7 +697,7 @@ function InvitationContent({ guest }) {
         </div>
 
         <p id="slogan" className="text-lg md:text-xl lg:text-2xl font-light tracking-[0.1em] text-[#8B6B4F] text-center max-w-2xl mt-6 leading-loose italic">
-          từ đất sét thô qua lửa nung đến men lấp lánh
+          định hình bản sắc, tôi luyện chất riêng
         </p>
 
         <div id="invite-card" className="absolute bottom-12 md:bottom-24 w-full max-w-md px-4 z-30">
