@@ -1023,10 +1023,7 @@ function InvitationContent({ guest }) {
         {/* Chân trang tích hợp bản quyền & Portfolio */}
         <footer className="mt-24 text-center pb-8 z-30 relative">
           <p className="text-[#9A8B7A] text-xs font-sans-modern tracking-widest uppercase">
-            © 2026 Hồn Gốm. Designed with ❤️
-          </p>
-          <p className="text-[#9A8B7A] text-[10px] font-sans-modern tracking-wider uppercase mt-2">
-            Made by{' '}
+          Made by{' '}
             <a
               href="https://sennahoangphuc.vercel.app/"
               target="_blank"
@@ -1036,6 +1033,7 @@ function InvitationContent({ guest }) {
               sennahoangphuc
             </a>
           </p>
+         
         </footer>
       </section>
     </div>
