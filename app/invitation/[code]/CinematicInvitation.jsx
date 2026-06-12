@@ -917,35 +917,35 @@ function InvitationContent({ guest }) {
             <div className="grid grid-cols-2 gap-4">
 
               {/* Mô hình Quý Cô Áo Dài (Ladies Model) */}
-              <div className="glass-card rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#738A7C]/20 hover:-translate-y-1 transition-transform duration-300">
-                <div className="h-48 md:h-56 bg-[#F3ECE4] relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute w-36 h-36 rounded-full bg-[#B56543]/10 -bottom-10" />
+              <div className="glass-card rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#8F5E44]/20 hover:-translate-y-1 transition-transform duration-300">
+                <div className="h-48 md:h-56 bg-[#E8DFD0] relative flex items-center justify-center overflow-hidden">
+                  <div className="absolute w-36 h-36 rounded-full bg-[#8F5E44]/10 -bottom-10" />
 
                   <div className="w-24 h-40 z-10 relative mt-4">
                     <svg viewBox="0 0 100 150" className="w-full h-full drop-shadow">
                       {/* Pants (Quần lụa ống rộng) */}
-                      <path d="M42,75 L32,138 H44 L45,75 Z" fill="#738A7C" opacity="0.8" />
-                      <path d="M46,75 L46,138 H58 L48,75 Z" fill="#738A7C" opacity="0.8" />
+                      <path d="M42,75 L32,138 H44 L45,75 Z" fill="#C4B59D" opacity="0.8" />
+                      <path d="M46,75 L46,138 H58 L48,75 Z" fill="#C4B59D" opacity="0.8" />
 
                       {/* Back Flap (Tà sau) */}
-                      <path d="M45,52 L34,136 Q42,138 52,136 L48,52 Z" fill="#9B4D2F" opacity="0.9" />
+                      <path d="M45,52 L34,136 Q42,138 52,136 L48,52 Z" fill="#8F5E44" opacity="0.9" />
 
                       {/* Front Flap (Tà trước bay nhẹ mềm mại) */}
-                      <path d="M43,32 Q49,30 50,30 Q51,30 57,32 L54,52 Q53,75 62,136 Q50,138 38,136 L46,52 Z" fill="#D45D3B" />
+                      <path d="M43,32 Q49,30 50,30 Q51,30 57,32 L54,52 Q53,75 62,136 Q50,138 38,136 L46,52 Z" fill="#A67252" />
 
                       {/* Left Sleeve (Tay áo dài) */}
-                      <path d="M43,32 L26,75 Q24,78 26,80 Q28,80 30,76 L44,45 Z" fill="#D45D3B" />
+                      <path d="M43,32 L26,75 Q24,78 26,80 Q28,80 30,76 L44,45 Z" fill="#A67252" />
 
                       {/* Right Sleeve */}
-                      <path d="M57,32 L74,75 Q76,78 74,80 Q72,80 70,76 L56,45 Z" fill="#D45D3B" />
+                      <path d="M57,32 L74,75 Q76,78 74,80 Q72,80 70,76 L56,45 Z" fill="#A67252" />
 
                       {/* Head and traditional Mấn tròn tóc vấn */}
-                      <circle cx="50" cy="20" r="5.5" fill="#8B6B4F" />
-                      <path d="M42,17 C42,10 58,10 58,17 C58,19 42,19 42,17 Z" fill="#B56543" />
-                      <path d="M44,17 C44,12 56,12 56,17 C56,18 44,18 44,17 Z" fill="#DFB15B" />
+                      <circle cx="50" cy="20" r="5.5" fill="#8F5E44" />
+                      <path d="M42,17 C42,10 58,10 58,17 C58,19 42,19 42,17 Z" fill="#8F5E44" />
+                      <path d="M44,17 C44,12 56,12 56,17 C56,18 44,18 44,17 Z" fill="#C4B59D" />
 
                       {/* Delicate Gold Waist Ribbon */}
-                      <path d="M46,52 Q50,55 54,52" stroke="#DFB15B" strokeWidth="1.5" fill="none" />
+                      <path d="M46,52 Q50,55 54,52" stroke="#C4B59D" strokeWidth="1.5" fill="none" />
                     </svg>
                   </div>
                   <span className="absolute bottom-2 left-3 text-[10px] text-[#8B6B4F] font-bold uppercase tracking-wider font-sans-modern">Bản phác thảo Nữ</span>
@@ -961,9 +961,9 @@ function InvitationContent({ guest }) {
               </div>
 
               {/* Mô hình Quý Ông Áo Dài Nam (Gentlemen Model) */}
-              <div className="glass-card rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#738A7C]/20 hover:-translate-y-1 transition-transform duration-300">
-                <div className="h-48 md:h-56 bg-[#F3ECE4] relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute w-36 h-36 rounded-full bg-[#738A7C]/10 -bottom-10" />
+              <div className="glass-card rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#8F5E44]/20 hover:-translate-y-1 transition-transform duration-300">
+                <div className="h-48 md:h-56 bg-[#E8DFD0] relative flex items-center justify-center overflow-hidden">
+                  <div className="absolute w-36 h-36 rounded-full bg-[#8F5E44]/10 -bottom-10" />
 
                   <div className="w-24 h-40 z-10 relative mt-4">
                     <svg viewBox="0 0 100 150" className="w-full h-full drop-shadow">
@@ -972,26 +972,26 @@ function InvitationContent({ guest }) {
                       <path d="M53,85 L54,138 H61 L59,85 Z" fill="#5D4E3C" />
 
                       {/* Robe body (Áo dài nam ngũ thân vạt đứng tôn phom thẳng) */}
-                      <path d="M35,32 Q49,29 50,29 Q51,29 65,32 L60,112 Q50,115 40,112 Z" fill="#8B6B4F" />
+                      <path d="M35,32 Q49,29 50,29 Q51,29 65,32 L60,112 Q50,115 40,112 Z" fill="#8F5E44" />
 
                       {/* Left Sleeve */}
-                      <path d="M35,32 L22,74 Q20,77 22,79 Q24,79 26,76 L37,45 Z" fill="#8B6B4F" />
+                      <path d="M35,32 L22,74 Q20,77 22,79 Q24,79 26,76 L37,45 Z" fill="#8F5E44" />
 
                       {/* Right Sleeve */}
-                      <path d="M65,32 L78,74 Q80,77 78,79 Q76,79 74,76 L63,45 Z" fill="#8B6B4F" />
+                      <path d="M65,32 L78,74 Q80,77 78,79 Q76,79 74,76 L63,45 Z" fill="#8F5E44" />
 
                       {/* Head & Masculine Mấn (Mấn xếp ngang cho Nam) */}
                       <circle cx="50" cy="19" r="5.5" fill="#5D4E3C" />
-                      <path d="M43,15 H57 V18 H43 Z" fill="#8B6B4F" />
-                      <path d="M43,16.5 H57 V18 H43 Z" fill="#DFB15B" />
+                      <path d="M43,15 H57 V18 H43 Z" fill="#8F5E44" />
+                      <path d="M43,16.5 H57 V18 H43 Z" fill="#C4B59D" />
 
                       {/* Diagonal Button line (Hàng khuy cài chéo truyền thống) */}
-                      <path d="M50,29 L58,38 L58,112" stroke="#DFB15B" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.9" />
-                      <circle cx="50" cy="31" r="1.5" fill="#DFB15B" />
-                      <circle cx="54" cy="35" r="1.5" fill="#DFB15B" />
-                      <circle cx="58" cy="42" r="1.5" fill="#DFB15B" />
-                      <circle cx="58" cy="55" r="1.5" fill="#DFB15B" />
-                      <circle cx="58" cy="70" r="1.5" fill="#DFB15B" />
+                      <path d="M50,29 L58,38 L58,112" stroke="#C4B59D" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.9" />
+                      <circle cx="50" cy="31" r="1.5" fill="#C4B59D" />
+                      <circle cx="54" cy="35" r="1.5" fill="#C4B59D" />
+                      <circle cx="58" cy="42" r="1.5" fill="#C4B59D" />
+                      <circle cx="58" cy="55" r="1.5" fill="#C4B59D" />
+                      <circle cx="58" cy="70" r="1.5" fill="#C4B59D" />
                     </svg>
                   </div>
                   <span className="absolute bottom-2 left-3 text-[10px] text-[#8B6B4F] font-bold uppercase tracking-wider font-sans-modern">Bản phác thảo Nam</span>
@@ -1009,22 +1009,22 @@ function InvitationContent({ guest }) {
             </div>
 
             {/* Bảng màu Palette chủ đạo gợi ý */}
-            <div className="glass-card rounded-xl p-4 border border-[#738A7C]/10 bg-white/20">
+            <div className="glass-card rounded-xl p-4 border border-[#8F5E44]/10 bg-white/20">
               <p className="text-[10px] uppercase tracking-widest text-[#9A8B7A] font-bold mb-3 font-sans-modern flex items-center gap-2">
                 <Shirt className="w-3.5 h-3.5" /> Bảng màu gợi ý (Color Palette)
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm animate-pulse" style={{ backgroundColor: '#5CA393' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Ombre Xanh ngọc / Jade Green</span>
+                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#8F5E44' }} />
+                  <span className="text-[11px] font-bold text-[#5D4E3C]">Nâu đỏ gốm</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#E8DCC4' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Beige hoàng kim / Gold Beige</span>
+                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#C4B59D' }} />
+                  <span className="text-[11px] font-bold text-[#5D4E3C]">Beige ấm</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#F7F3ED' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Trắng cốt gốm / Cream</span>
+                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#E8DFD0' }} />
+                  <span className="text-[11px] font-bold text-[#5D4E3C]">Beige nhạt</span>
                 </div>
               </div>
             </div>
