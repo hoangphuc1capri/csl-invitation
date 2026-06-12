@@ -660,18 +660,11 @@ function InvitationContent({ guest }) {
   }, []);
 
   const timelineData = [
-    { time: '18:00 - 18:30', title: 'Đón khách', desc: 'Đón tiếp Quý khách & Tham quan Triển lãm Gốm nghệ thuật' },
-    { time: '18:30 - 18:45', title: 'Văn nghệ khai màn', desc: 'Biểu diễn mở đầu chào mừng chương trình' },
-    { time: '18:45 - 19:20', title: 'Kịch báo cáo', desc: 'Tái hiện hành trình sáng tạo bằng kịch sân khấu hóa' },
-    { time: '19:20 - 19:25', title: 'Nhìn lại hành trình', desc: 'Phóng sự ngắn 01 năm hoạt động đầy tự hào của TT.KNCĐ' },
-    { time: '19:25 - 19:30', title: 'Phát biểu của Lãnh đạo', desc: 'Đại diện Ban Lãnh đạo chia sẻ định hướng quý báu' },
-    { time: '19:30 - 19:35', title: 'Tri ân Đối tác', desc: 'Ghi nhận đóng góp từ các Đối tác cộng đồng bền bỉ' },
-    { time: '19:35 - 19:40', title: 'Tri ân Giảng viên', desc: 'Bày tỏ lòng biết ơn sâu sắc tới quý Thầy Cô giảng dạy' },
-    { time: '19:45 - 19:50', title: 'Tri ân Cựu sinh viên', desc: 'Lời tri ân đóng góp ý nghĩa từ các thế hệ cựu sinh viên' },
-    { time: '19:50 - 20:00', title: 'Trao Giấy chứng nhận', desc: 'Trao chứng nhận hoàn thành môn học Service-Learning' },
-    { time: '20:00 - 20:15', title: 'Tuyên dương Dự án', desc: 'Vinh danh các Dự án Service-Learning tiêu biểu xuất sắc' },
-    { time: '20:15 - 20:30', title: 'Tuyên dương cá nhân', desc: 'Khen thưởng Sinh viên tích cực, tiêu biểu & Thủ lĩnh kiên định' },
-    { time: '20:30 - 20:45', title: 'Bế mạc sự kiện', desc: 'Ban tổ chức phát biểu cảm ơn & Chụp hình kỷ niệm tập thể' }
+    { time: '17:15', title: 'Đón khách & Thưởng lãm' },
+    { time: '18:30', title: 'Khai mạc' },
+    { time: '18:45', title: 'Showcase' },
+    { time: '19:30', title: 'Tri ân & Vinh danh' },
+    { time: '20:30', title: 'Bế mạc' }
   ];
 
   return (
@@ -816,19 +809,29 @@ function InvitationContent({ guest }) {
               </p>
             </div>
 
-            {/* Khung Timeline thiết kế dạng thẻ hai cột tinh gọn */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[620px] overflow-y-auto pr-2 custom-scrollbar">
-              {timelineData.map((item, index) => (
-                <div key={index} className="glass-card rounded-2xl p-4 flex gap-4 items-start border border-[#B56543]/10 hover:border-[#B56543]/30 transition-colors">
-                  <div className="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#B56543]/10 text-[#B56543] font-mono shrink-0">
-                    {item.time}
+            {/* Timeline dạng dòng thời gian đẹp mắt */}
+            <div className="relative pl-8">
+              {/* Đường kẻ dọc */}
+              <div className="absolute left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#B56543] via-[#8B6B4F] to-[#B56543]" />
+              
+              <div className="flex flex-col space-y-6">
+                {timelineData.map((item, index) => (
+                  <div key={index} className="relative flex items-center gap-6 group">
+                    {/* Chấm tròn trên đường kẻ */}
+                    <div className="absolute -left-5 w-4 h-4 rounded-full bg-[#B56543] border-4 border-[#F7F3ED] shadow-lg group-hover:bg-[#8B6B4F] transition-colors duration-300" />
+                    
+                    {/* Nội dung */}
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-lg md:text-xl font-bold text-[#B56543] font-mono tabular-nums">
+                        {item.time}
+                      </span>
+                      <span className="text-base md:text-lg text-[#5D4E3C] font-medium">
+                        {item.title}
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-[#5D4E3C] text-sm leading-tight">{item.title}</h4>
-                    <p className="text-[11px] text-[#8B6B4F] mt-1.5 leading-normal font-sans-modern">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
