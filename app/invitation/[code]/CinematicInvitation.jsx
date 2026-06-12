@@ -809,30 +809,85 @@ function InvitationContent({ guest }) {
               </p>
             </div>
 
-            {/* Timeline dạng dòng thời gian đẹp mắt */}
-            <div className="relative pl-8">
-              {/* Đường kẻ dọc */}
-              <div className="absolute left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#B56543] via-[#8B6B4F] to-[#B56543]" />
+            {/* Timeline dạng dòng thời gian đẹp mắt với hiệu ứng */}
+            <div className="relative">
+              {/* Đường kẻ dọc chính - gradient mờ */}
+              <div className="absolute left-1/2 top-0 bottom-0 w-[3px] bg-gradient-to-b from-[#B56543] via-[#8B6B4F] to-[#B56543] -translate-x-1/2 opacity-30 hidden md:block" />
               
-              <div className="flex flex-col space-y-6">
+              {/* Đường kẻ dọc mobile - bên trái */}
+              <div className="absolute left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#B56543] via-[#8B6B4F] to-[#B56543] md:hidden" />
+
+              <div className="flex flex-col gap-8 md:gap-10">
                 {timelineData.map((item, index) => (
-                  <div key={index} className="relative flex items-center gap-6 group">
-                    {/* Chấm tròn trên đường kẻ */}
-                    <div className="absolute -left-5 w-4 h-4 rounded-full bg-[#B56543] border-4 border-[#F7F3ED] shadow-lg group-hover:bg-[#8B6B4F] transition-colors duration-300" />
-                    
-                    {/* Nội dung */}
-                    <div className="flex items-baseline gap-4">
-                      <span className="text-lg md:text-xl font-bold text-[#B56543] font-mono tabular-nums">
-                        {item.time}
-                      </span>
-                      <span className="text-base md:text-lg text-[#5D4E3C] font-medium">
-                        {item.title}
-                      </span>
+                  <div 
+                    key={index} 
+                    className="timeline-item relative"
+                    style={{ animationDelay: `${index * 150}ms` }}
+                  >
+                    {/* Desktop: Layout ngang với đường nối */}
+                    <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:items-center">
+                      {/* Bên trái - nội dung (hoặc trống nếu là item bên phải) */}
+                      <div className={`${index % 2 === 0 ? 'text-right' : 'invisible'}`}>
+                        <div className="inline-block bg-white/60 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-[#B56543]/10 hover:shadow-xl hover:border-[#B56543]/30 transition-all duration-300 hover:-translate-y-1">
+                          <p className="text-2xl font-bold text-[#B56543] font-mono tabular-nums mb-1">{item.time}</p>
+                          <p className="text-base text-[#5D4E3C] font-medium">{item.title}</p>
+                        </div>
+                      </div>
+                      
+                      {/* Trung tâm - chấm tròn */}
+                      <div className="relative flex items-center justify-center z-10">
+                        <div className="w-5 h-5 rounded-full bg-gradient-to-br from-[#B56543] to-[#8B6B4F] shadow-lg border-4 border-[#F7F3ED]" />
+                        {/* Đường nối ngang */}
+                        {index < timelineData.length - 1 && (
+                          <div className="absolute top-1/2 left-full w-full h-[2px] bg-gradient-to-r from-[#B56543]/50 to-transparent" />
+                        )}
+                      </div>
+                      
+                      {/* Bên phải - nội dung (hoặc trống nếu là item bên trái) */}
+                      <div className={`${index % 2 === 1 ? 'text-left' : 'invisible'}`}>
+                        <div className="inline-block bg-white/60 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-[#B56543]/10 hover:shadow-xl hover:border-[#B56543]/30 transition-all duration-300 hover:-translate-y-1">
+                          <p className="text-2xl font-bold text-[#B56543] font-mono tabular-nums mb-1">{item.time}</p>
+                          <p className="text-base text-[#5D4E3C] font-medium">{item.title}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mobile: Layout dọc bên trái */}
+                    <div className="md:hidden relative pl-12">
+                      {/* Chấm tròn bên trái */}
+                      <div className="absolute left-0 top-5 w-5 h-5 rounded-full bg-gradient-to-br from-[#B56543] to-[#8B6B4F] shadow-lg border-4 border-[#F7F3ED]" />
+                      
+                      {/* Card nội dung */}
+                      <div className="bg-white/70 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-[#B56543]/15 hover:shadow-xl hover:border-[#B56543]/40 transition-all duration-300 hover:-translate-y-1">
+                        <div className="flex items-baseline gap-3">
+                          <p className="text-xl font-bold text-[#B56543] font-mono tabular-nums">{item.time}</p>
+                          <p className="text-sm text-[#5D4E3C] font-medium">{item.title}</p>
+                        </div>
+                      </div>
+                      
+                      {/* Đường nối dọc */}
+                      {index < timelineData.length - 1 && (
+                        <div className="absolute left-[10px] top-16 bottom-[-2rem] w-[2px] bg-gradient-to-b from-[#B56543]/60 to-[#B56543]/10" />
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+            
+            <style jsx>{`
+              .timeline-item {
+                opacity: 0;
+                transform: translateY(30px);
+                animation: timelineFadeIn 0.6s ease-out forwards;
+              }
+              @keyframes timelineFadeIn {
+                to {
+                  opacity: 1;
+                  transform: translateY(0);
+                }
+              }
+            `}</style>
           </div>
 
           {/* Phải: Chừa khoảng trống căn chỉnh cho bình gốm trên Desktop */}
