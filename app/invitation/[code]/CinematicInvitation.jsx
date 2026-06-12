@@ -696,9 +696,14 @@ function InvitationContent({ guest }) {
           <h1 id="text-gom" className="text-6xl md:text-9xl lg:text-[12rem] font-bold tracking-tighter drop-shadow-md text-[#8B6B4F]">GỐM</h1>
         </div>
 
-        <p id="slogan" className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] text-center max-w-2xl mt-6 leading-loose italic">
-          định hình bản sắc, tôi luyện chất riêng
-        </p>
+        <div id="slogan" className="flex flex-col items-center text-center mt-6 gap-1">
+          <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic">
+            định hình bản sắc
+          </p>
+          <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic">
+            tôi luyện chất riêng
+          </p>
+        </div>
 
         <div id="invite-card" className="absolute bottom-12 md:bottom-24 w-full max-w-md px-4 z-30">
           <div className="glass-card rounded-2xl p-6 md:p-8 text-center border-t border-[#B56543]/20 shadow-xl shadow-[#B56543]/10">
