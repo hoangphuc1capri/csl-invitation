@@ -690,11 +690,11 @@ function InvitationContent({ guest }) {
         </div>
 
         <div id="slogan" className="flex flex-col items-center text-center mt-6 gap-1">
-          <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic">
-            định hình bản sắc
+          <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic uppercase">
+            ĐỊNH HÌNH BẢN SẮC
           </p>
-          <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic">
-            tôi luyện chất riêng
+          <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic uppercase">
+            TÔI LUYỆN CHẤT RIÊNG
           </p>
         </div>
 
@@ -1011,12 +1011,12 @@ function InvitationContent({ guest }) {
             {/* Bảng màu Palette chủ đạo gợi ý */}
             <div className="glass-card rounded-xl p-4 border border-[#A8490D]/10 bg-white/20">
               <p className="text-[10px] uppercase tracking-widest text-[#9A8B7A] font-bold mb-3 font-sans-modern flex items-center gap-2">
-                <Shirt className="w-3.5 h-3.5" /> Bảng màu gợi ý (Color Palette)
+                <Shirt className="w-3.5 h-3.5" /> BẢNG MÀU GỢI Ý
               </p>
               
               {/* Nhóm Lửa (Fire) */}
               <div className="mb-3">
-                <p className="text-[10px] font-bold text-[#E63928] mb-2">🔥 NHÓM LỬA (FIRE)</p>
+                <p className="text-[10px] font-bold text-[#E63928] mb-2">🔥 NHÓM LỬA</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#E63928' }} />
@@ -1035,7 +1035,7 @@ function InvitationContent({ guest }) {
               
               {/* Nhóm Đất (Earth) */}
               <div className="mb-3">
-                <p className="text-[10px] font-bold text-[#A8490D] mb-2">🌍 NHÓM ĐẤT (EARTH)</p>
+                <p className="text-[10px] font-bold text-[#A8490D] mb-2">🌍 NHÓM ĐẤT</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#A8490D' }} />
@@ -1054,7 +1054,7 @@ function InvitationContent({ guest }) {
               
               {/* Nhóm Nước (Water) */}
               <div>
-                <p className="text-[10px] font-bold text-[#0056B3] mb-2">💧 NHÓM NƯỚC (WATER)</p>
+                <p className="text-[10px] font-bold text-[#0056B3] mb-2">💧 NHÓM NƯỚC</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#0056B3' }} />
