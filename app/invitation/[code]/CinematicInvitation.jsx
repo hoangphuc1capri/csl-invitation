@@ -1009,22 +1009,65 @@ function InvitationContent({ guest }) {
             </div>
 
             {/* Bảng màu Palette chủ đạo gợi ý */}
-            <div className="glass-card rounded-xl p-4 border border-[#8F5E44]/10 bg-white/20">
+            <div className="glass-card rounded-xl p-4 border border-[#A8490D]/10 bg-white/20">
               <p className="text-[10px] uppercase tracking-widest text-[#9A8B7A] font-bold mb-3 font-sans-modern flex items-center gap-2">
                 <Shirt className="w-3.5 h-3.5" /> Bảng màu gợi ý (Color Palette)
               </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#8F5E44' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Nâu đỏ gốm</span>
+              
+              {/* Nhóm Lửa (Fire) */}
+              <div className="mb-3">
+                <p className="text-[10px] font-semibold text-[#E63928] mb-2">🔥 Nhóm Lửa (Fire)</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#E63928' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Đỏ đậm</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#FF9A62' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Cam san hô</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#FFB6D9' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Hồng phấn</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#C4B59D' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Beige ấm</span>
+              </div>
+              
+              {/* Nhóm Đất (Earth) */}
+              <div className="mb-3">
+                <p className="text-[10px] font-semibold text-[#A8490D] mb-2">🌍 Nhóm Đất (Earth)</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#A8490D' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Nâu đất/Gạch</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#F6CF56' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Vàng đồng</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#FFF1BC' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Vàng kem</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#E8DFD0' }} />
-                  <span className="text-[11px] font-bold text-[#5D4E3C]">Beige nhạt</span>
+              </div>
+              
+              {/* Nhóm Nước (Water) */}
+              <div>
+                <p className="text-[10px] font-semibold text-[#0056B3] mb-2">💧 Nhóm Nước (Water)</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#0056B3' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Xanh dương đậm</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#5DB9FF' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Xanh da trời</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full border border-white/50 shadow-sm" style={{ backgroundColor: '#B8F2FF' }} />
+                    <span className="text-[10px] text-[#5D4E3C]">Xanh băng</span>
+                  </div>
                 </div>
               </div>
             </div>
