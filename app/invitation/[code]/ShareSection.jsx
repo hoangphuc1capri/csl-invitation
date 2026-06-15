@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const Icons = {
   Copy: () => (
@@ -29,12 +29,6 @@ const Icons = {
 export default function ShareSection({ url }) {
   const [copied, setCopied] = useState(false);
   const [copyLoading, setCopyLoading] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    setIsMobile(checkMobile);
-  }, []);
 
   const handleCopyLink = () => {
     setCopyLoading(true);
@@ -46,10 +40,13 @@ export default function ShareSection({ url }) {
   };
 
   const handleZaloShare = () => {
+    const zaloUrl = `zalo://msg/share?text=${encodeURIComponent('Xin chào! Mời bạn xem lời mời này: ' + url)}`;
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
     if (isMobile) {
-      window.location.href = `zalo://share?url=${encodeURIComponent(url)}`;
+      window.location.href = zaloUrl;
     } else {
-      window.open(`https://zalo.me/share?url=${encodeURIComponent(url)}`, '_blank');
+      window.open(zaloUrl, '_blank');
     }
   };
 
