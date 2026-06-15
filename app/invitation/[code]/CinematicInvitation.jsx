@@ -661,11 +661,18 @@ function InvitationContent({ guest }) {
   }, []);
 
   const timelineData = [
-    { time: '17:15', title: 'Đón khách & Thưởng lãm' },
-    { time: '18:30', title: 'Khai mạc' },
-    { time: '18:45', title: 'Showcase' },
-    { time: '19:30', title: 'Tri ân & Vinh danh' },
-    { time: '20:30', title: 'Bế mạc' }
+    { time: '18:00', title: 'Đón khách - Tham quan Triển lãm Gốm' },
+    { time: '18:30', title: 'Văn nghệ - Giới thiệu chương trình' },
+    { time: '18:45', title: 'Kịch báo cáo sân khấu hóa' },
+    { time: '19:20', title: 'Nhìn lại hành trình 01 năm của TT.KNCĐ' },
+    { time: '19:25', title: 'Phát biểu của Lãnh đạo' },
+    { time: '19:30', title: 'Tri ân Đối tác cộng đồng' },
+    { time: '19:35', title: 'Tri ân Giảng viên' },
+    { time: '19:45', title: 'Tri ân Cựu sinh viên' },
+    { time: '19:50', title: 'Trao Giấy chứng nhận môn học Service-Learning' },
+    { time: '20:00', title: 'Tuyên dương Dự án tiêu biểu' },
+    { time: '20:15', title: 'Tuyên dương Sinh viên tích cực, Sinh viên tiêu biểu, Thủ lĩnh kiên định' },
+    { time: '20:30', title: 'Bế mạc, chụp ảnh' }
   ];
 
   return (
@@ -688,8 +695,8 @@ function InvitationContent({ guest }) {
         
         {/* Logo & Năm học */}
         <div className="flex flex-col items-center mb-6 z-30">
-          <div className="w-32 md:w-44 h-auto mb-3">
-            <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={200} height={200} className="w-full h-auto object-contain" />
+          <div className="w-40 md:w-52 h-auto mb-3">
+            <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={250} height={250} className="w-full h-auto object-contain" />
           </div>
           <p className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern">
             Năm học 2025 - 2026
@@ -829,7 +836,7 @@ function InvitationContent({ guest }) {
               {/* Đường kẻ dọc mobile - bên trái */}
               <div className="absolute left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#B56543] via-[#8B6B4F] to-[#B56543] md:hidden" />
 
-              <div className="flex flex-col gap-8 md:gap-10">
+              <div className="flex flex-col gap-4 md:gap-6">
                 {timelineData.map((item, index) => (
                   <div 
                     key={index} 
