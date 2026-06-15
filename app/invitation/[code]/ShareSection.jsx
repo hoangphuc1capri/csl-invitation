@@ -41,16 +41,11 @@ export default function ShareSection({ url }) {
 
   const handleZaloShare = () => {
     const zaloUrl = `zalo://msg/share?text=${encodeURIComponent('Xin chào! Mời bạn xem lời mời này: ' + url)}`;
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      window.location.href = zaloUrl;
-    } else {
-      window.open(zaloUrl, '_blank');
-    }
+    window.location.href = zaloUrl;
   };
 
   const handleFacebookShare = () => {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     if (isMobile) {
       window.location.href = `fb-messenger://share?link=${encodeURIComponent(url)}`;
     } else {
