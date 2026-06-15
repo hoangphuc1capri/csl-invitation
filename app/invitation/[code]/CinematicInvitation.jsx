@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useMemo, Suspense } from 'react';
+import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -684,6 +685,17 @@ function InvitationContent({ guest }) {
           SECTION 1: HERO & PERSONALIZED INVITE
       ========================================== */}
       <section id="section-1" className="min-h-screen w-full flex flex-col items-center justify-center relative z-10 px-4">
+        
+        {/* Logo & Năm học */}
+        <div className="flex flex-col items-center mb-6 z-30">
+          <div className="w-24 md:w-32 h-auto mb-3">
+            <Image src="/images/logo-uef-csl.png" alt="Logo UEF - CSL" width={128} height={128} className="w-full h-auto object-contain" />
+          </div>
+          <p className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern">
+            Năm học 2025 - 2026
+          </p>
+        </div>
+
         <div className="relative flex items-center justify-center z-30 mb-12 gap-6 md:gap-12">
           <h1 id="text-hon" className="text-6xl md:text-9xl lg:text-[12rem] font-bold tracking-tighter drop-shadow-md text-[#B56543]">HỒN</h1>
           <h1 id="text-gom" className="text-6xl md:text-9xl lg:text-[12rem] font-bold tracking-tighter drop-shadow-md text-[#8B6B4F]">GỐM</h1>
