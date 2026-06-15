@@ -695,8 +695,8 @@ function InvitationContent({ guest }) {
         
         {/* Logo & Năm học */}
         <div className="flex flex-col items-center mb-6 z-30">
-          <div className="w-32 md:w-40 h-auto mb-3">
-            <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={200} height={200} className="w-full h-auto object-contain" />
+          <div className="w-62 md:w-80 h-auto mb-3">
+            <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={500} height={500} className="w-full h-auto object-contain" />
           </div>
           <p className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern">
             Năm học 2025 - 2026
