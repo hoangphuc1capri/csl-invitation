@@ -698,9 +698,11 @@ function InvitationContent({ guest }) {
           <div className="w-62 md:w-80 h-auto mb-3">
             <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={500} height={500} className="w-full h-auto object-contain" />
           </div>
-          <p className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern text-center leading-relaxed max-w-xs">
-            Tổng kết và vinh danh các hoạt động kết nối cộng đồng năm học 2025 - 2026
-          </p>
+          <div className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern text-center leading-relaxed max-w-xs space-y-1">
+            <p>Tổng kết và vinh danh</p>
+            <p>các hoạt động kết nối cộng đồng</p>
+            <p>năm học 2025 - 2026</p>
+          </div>
         </div>
 
         <div className="relative flex items-center justify-center z-30 mb-12 gap-6 md:gap-12">
