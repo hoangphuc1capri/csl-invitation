@@ -698,8 +698,8 @@ function InvitationContent({ guest }) {
           <div className="w-62 md:w-80 h-auto mb-3">
             <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={500} height={500} className="w-full h-auto object-contain" />
           </div>
-          <p className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern">
-            Năm học 2025 - 2026
+          <p className="text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-sans-modern text-center leading-relaxed max-w-xs">
+            Tổng kết và vinh danh các hoạt động kết nối cộng đồng năm học 2025 - 2026
           </p>
         </div>
 
@@ -785,7 +785,7 @@ function InvitationContent({ guest }) {
                   <div>
                     <h4 className="font-bold text-[#5D4E3C] text-base">Địa Điểm</h4>
                     <p className="text-sm text-[#8B6B4F] mt-1 leading-snug">
-                      Tầng 4, Đại học Kinh tế - Tài chính UEF <br />
+                      Tầng 4, Đại học Kinh tế - Tài chính TP.HCM (UEF) <br />
                       <span className="text-xs text-[#9A8B7A] font-sans-modern font-semibold">
                         Cơ sở 161 Điện Biên Phủ, Phường Gia Định, TPHCM
                       </span>

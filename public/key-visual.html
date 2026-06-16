@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồn Gốm - Key Visual 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'BHN TAN GRANDEUR';
+      src: url('https://cdn.jsdelivr.net/gh/niceplugin/fonts@latest/BHN%20TAN%20-%20GRANDEUR.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --ceramic-cream: #F7F3ED;
+      --ceramic-warm: #FDFBF7;
+      --terracotta: #B56543;
+      --burnt-orange: #D45D3B;
+      --sage-green: #738A7C;
+      --clay-brown: #8B6B4F;
+      --warm-gray: #9A8B7A;
+      --deep-brown: #5D4E3C;
+      --fire-glow: #FF4500;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--ceramic-cream);
+      color: var(--deep-brown);
+      overflow-x: hidden;
+    }
+
+    /* Ceramic Texture Overlay */
+    .ceramic-texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    /* Animated Background Shapes */
+    .bg-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+    }
+
+    .bg-shape-1 {
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, var(--terracotta), var(--burnt-orange));
+      top: -200px;
+      right: -200px;
+      animation: float-slow 20s ease-in-out infinite;
+    }
+
+    .bg-shape-2 {
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, var(--sage-green), #9ab3a0);
+      bottom: -150px;
+      left: -150px;
+      animation: float-slow 25s ease-in-out infinite reverse;
+    }
+
+    .bg-shape-3 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, var(--clay-brown), var(--warm-gray));
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-slow 15s ease-in-out infinite;
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(30px, -30px) rotate(5deg); }
+      50% { transform: translate(-20px, 20px) rotate(-5deg); }
+      75% { transform: translate(10px, 10px) rotate(3deg); }
+    }
+
+    @keyframes pulse-slow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.5; }
+    }
+
+    /* Main Title */
+    .main-title {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .title-char {
+      font-family: 'BHN TAN GRANDEUR', serif;
+      font-size: clamp(4rem, 15vw, 12rem);
+      font-weight: 400;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(100px);
+      background: linear-gradient(180deg, var(--deep-brown) 0%, var(--terracotta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 10px 30px rgba(181, 101, 67, 0.3));
+    }
+
+    .title-char-2 {
+      background: linear-gradient(180deg, var(--clay-brown) 0%, var(--terracotta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: var(--clay-brown);
+      margin-top: 1.5rem;
+      opacity: 0;
+    }
+
+    /* Decorative Vase SVG */
+    .vase-decoration {
+      position: absolute;
+      width: 300px;
+      height: 400px;
+      opacity: 0.1;
+      z-index: 1;
+    }
+
+    .vase-left {
+      left: 5%;
+      top: 20%;
+      animation: float-vase 8s ease-in-out infinite;
+    }
+
+    .vase-right {
+      right: 5%;
+      top: 20%;
+      animation: float-vase 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float-vase {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-30px) rotate(5deg); }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: bounce 2s ease-in-out infinite;
+      animation-delay: 3s;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--terracotta), transparent);
+    }
+
+    .scroll-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-content {
+      max-width: 1200px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Section Titles */
+    .section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--deep-brown);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--clay-brown);
+      max-width: 600px;
+    }
+
+    /* Timeline Section */
+    .timeline-section {
+      background: linear-gradient(180deg, var(--ceramic-cream) 0%, var(--ceramic-warm) 100%);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    .timeline-time {
+      font-family: 'BHN TAN GRANDEUR', serif;
+      font-size: 2.5rem;
+      color: var(--terracotta);
+      min-width: 100px;
+      position: relative;
+    }
+
+    .timeline-time::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      width: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--terracotta), transparent);
+    }
+
+    .timeline-content {
+      flex: 1;
+      padding-left: 2rem;
+      border-left: 2px solid var(--terracotta);
+    }
+
+    .timeline-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--clay-brown);
+    }
+
+    /* Three Stages Section */
+    .stages-section {
+      background: var(--ceramic-warm);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stage-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid rgba(181, 101, 67, 0.1);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .stage-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(181, 101, 67, 0.15);
+      border-color: var(--terracotta);
+    }
+
+    .stage-number {
+      font-family: 'BHN TAN GRANDEUR', serif;
+      font-size: 4rem;
+      color: var(--terracotta);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .stage-name {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .stage-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--clay-brown);
+      margin-bottom: 1.5rem;
+    }
+
+    .stage-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--warm-gray);
+    }
+
+    /* Fire Effect Section */
+    .fire-section {
+      background: linear-gradient(180deg, var(--ceramic-warm) 0%, #2a1810 50%, var(--ceramic-warm) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fire-section .section-title,
+    .fire-section .section-desc {
+      color: var(--ceramic-cream);
+    }
+
+    .fire-section .section-number {
+      color: var(--fire-glow);
+    }
+
+    .fire-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: radial-gradient(ellipse at center bottom, rgba(255, 69, 0, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ember {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--fire-glow);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--fire-glow), 0 0 20px rgba(255, 69, 0, 0.5);
+    }
+
+    /* Gallery Preview */
+    .gallery-section {
+      background: var(--ceramic-cream);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 30, 20, 0.8), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-label {
+      color: white;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* RSVP Section */
+    .rsvp-section {
+      background: linear-gradient(180deg, var(--ceramic-cream) 0%, var(--ceramic-warm) 100%);
+      text-align: center;
+    }
+
+    .rsvp-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      padding: 3rem;
+      max-width: 500px;
+      margin: 3rem auto 0;
+      border: 1px solid rgba(181, 101, 67, 0.15);
+      box-shadow: 0 20px 60px rgba(181, 101, 67, 0.1);
+    }
+
+    .rsvp-date {
+      font-family: 'BHN TAN GRANDEUR', serif;
+      font-size: 2.5rem;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .rsvp-time {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      color: var(--clay-brown);
+      margin-bottom: 1.5rem;
+    }
+
+    .rsvp-location {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--warm-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .rsvp-location svg {
+      width: 20px;
+      height: 20px;
+      color: var(--terracotta);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--deep-brown);
+      color: var(--ceramic-cream);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'BHN TAN GRANDEUR', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .title-line {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .vase-decoration {
+        display: none;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 150px);
+      }
+
+      .gallery-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .timeline-time::after {
+        display: none;
+      }
+
+      .timeline-content {
+        padding-left: 0;
+        border-left: none;
+        border-top: 2px solid var(--terracotta);
+        padding-top: 1rem;
+      }
+    }
+
+    /* Animations for scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ceramic Texture Overlay -->
+  <div class="ceramic-texture"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Background Shapes -->
+    <div class="bg-shapes">
+      <div class="bg-shape bg-shape-1"></div>
+      <div class="bg-shape bg-shape-2"></div>
+      <div class="bg-shape bg-shape-3"></div>
+    </div>
+
+    <!-- Vase Decorations -->
+    <svg class="vase-decoration vase-left" viewBox="0 0 100 150" fill="none">
+      <path d="M30 20 Q50 5 70 20 L75 60 Q85 90 75 130 L25 130 Q15 90 25 60 Z" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.5"/>
+      <ellipse cx="50" cy="20" rx="20" ry="8" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.5"/>
+    </svg>
+    <svg class="vase-decoration vase-right" viewBox="0 0 100 150" fill="none">
+      <path d="M30 20 Q50 5 70 20 L75 60 Q85 90 75 130 L25 130 Q15 90 25 60 Z" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.5"/>
+      <ellipse cx="50" cy="20" rx="20" ry="8" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.5"/>
+    </svg>
+
+    <!-- Main Title -->
+    <div class="main-title">
+      <div class="title-line">
+        <span class="title-char" data-char="HỒN">HỒN</span>
+        <span class="title-char title-char-2" data-char="GỐM">GỐM</span>
+      </div>
+      <p class="slogan">từ đất sét thô qua lửa nung đến men lấp lánh</p>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Cuộn xuống</span>
+    </div>
+  </section>
+
+  <!-- Three Stages Section -->
+  <section class="stages-section">
+    <div class="section-content">
+      <p class="section-number reveal">Ba Giai Đoạn</p>
+      <h2 class="section-title reveal">Chương Trình Nghệ Thuật</h2>
+      <p class="section-desc reveal">
+        Như một tác phẩm gốm được tạc nên từ đất sét, 
+        chương trình của chúng ta trải qua ba giai đoạn để hoàn thiện.
+      </p>
+
+      <div class="stages-grid">
+        <div class="stage-card">
+          <div class="stage-number">01</div>
+          <h3 class="stage-name">Hình Thành</h3>
+          <p class="stage-quote">"Từng nét chạm khắc định hình nên tập thể"</p>
+          <p class="stage-desc">
+            Giai đoạn đầu tiên của hành trình - nơi những ý tưởng được nhen nhóm, 
+            những mối quan hệ bắt đầu được xây dựng từ những viên đất sét nguyên bản.
+          </p>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-number">02</div>
+          <h3 class="stage-name">Nung Chín</h3>
+          <p class="stage-quote">"Lửa nung tôi luyện bản lĩnh kiên cường"</p>
+          <p class="stage-desc">
+            Qua những thử thách và nhiệt độ khắc nghiệt, chính là lúc bản lĩnh 
+            được tôi luyện, tạo nên cốt cách vững vàng cho mỗi thành viên.
+          </p>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-number">03</div>
+          <h3 class="stage-name">Tráng Men</h3>
+          <p class="stage-quote">"Hoàn thiện trong ánh sáng lấp lánh"</p>
+          <p class="stage-desc">
+            Giai đoạn cuối cùng - khi tác phẩm được hoàn thiện với lớp men rực rỡ, 
+            sẵn sàng tỏa sáng và lan tỏa giá trị đến cộng đồng.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="timeline-section">
+    <div class="section-content">
+      <p class="section-number reveal">Thời Gian</p>
+      <h2 class="section-title reveal">Khung Chương Trình</h2>
+      <p class="section-desc reveal">
+        Một hành trình đặc biệt được thiết kế tỉ mỉ, 
+        từ khoảnh khắc chào đón đến lúc chia tay đầy lưu luyến.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">17:30</div>
+          <div class="timeline-content">
+            <h4 class="timeline-title">Đón Khách & Họp Mặt</h4>
+            <p class="timeline-desc">Khoảnh khắc gặp gỡ đầu tiên, nơi những người bạn cũ và những gương mặt mới cùng hòa mình vào không gian ấm áp.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">18:00</div>
+          <div class="timeline-content">
+            <h4 class="timeline-title">Khởi Thổ - Khai Mạc</h4>
+            <p class="timeline-desc">Lời chào mở đầu, khởi động hành trình với những câu chuyện đầy cảm hứng và triết lý nghệ thuật gốm.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">19:30</div>
+          <div class="timeline-content">
+            <h4 class="timeline-title">Lửa Nung - Giao Lưu</h4>
+            <p class="timeline-desc">Thời gian kết nối, chia sẻ và thưởng thức những khoảnh khắc ý nghĩa bên nhau.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">21:00</div>
+          <div class="timeline-content">
+            <h4 class="timeline-title">Men Hoa - Bế Mạc</h4>
+            <p class="timeline-desc">Khoảnh khắc khép lại chương trình với lời cảm ơn chân thành và lời hẹn gặp lại.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fire Effect Section -->
+  <section class="fire-section">
+    <div class="fire-glow"></div>
+    <div class="section-content">
+      <p class="section-number reveal">Sức Nóng</p>
+      <h2 class="section-title reveal">Đam Mê & Cống Hiến</h2>
+      <p class="section-desc reveal">
+        Như ngọn lửa nung chín viên đất sét thô thành men sứ quý giá, 
+        chính đam mê và tinh thần cống hiến đã tạo nên giá trị của chương trình này.
+      </p>
+      
+      <div style="display: flex; justify-content: center; margin-top: 3rem;">
+        <div class="stage-card" style="max-width: 500px; background: rgba(255,255,255,0.1); border-color: rgba(255,69,0,0.3);">
+          <div class="stage-number" style="color: var(--fire-glow);">100%</div>
+          <h3 class="stage-name" style="color: var(--ceramic-cream);">Nhiệt Huyết</h3>
+          <p class="stage-quote" style="color: rgba(255,255,255,0.8);">
+            "Mỗi ngọn lửa đều mang trong mình một câu chuyện"
+          </p>
+          <p class="stage-desc" style="color: rgba(255,255,255,0.6);">
+            Đêm nay, những ngọn lửa sẽ cùng nhau hội tụ, 
+            tạo nên một đêm diễn ra đầy ý nghĩa và khó quên.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="gallery-section">
+    <div class="section-content">
+      <p class="section-number reveal">Khoảnh Khắc</p>
+      <h2 class="section-title reveal">Hành Trình Qua Lens</h2>
+      <p class="section-desc reveal">
+        Những khoảnh khắc được ghi lại, những kỷ niệm được lưu giữ, 
+        như những vết xước trên bề mặt gốm - dấu ấn của thời gian.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80" alt="Team Building">
+          <div class="gallery-overlay">
+            <span class="gallery-label">Hành Trình Kỷ Niệm</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80" alt="Community">
+          <div class="gallery-overlay">
+            <span class="gallery-label">Cộng Đồng</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=400&q=80" alt="Success">
+          <div class="gallery-overlay">
+            <span class="gallery-label">Thành Công</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80" alt="Together">
+          <div class="gallery-overlay">
+            <span class="gallery-label">Cùng Nhau</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&q=80" alt="Creative">
+          <div class="gallery-overlay">
+            <span class="gallery-label">Sáng Tạo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP Section -->
+  <section class="rsvp-section">
+    <div class="section-content">
+      <p class="section-number reveal">Xác Nhận</p>
+      <h2 class="section-title reveal">Tham Dự Sự Kiện</h2>
+      <p class="section-desc reveal" style="margin: 0 auto;">
+        Sự hiện diện của bạn là niềm vinh hạnh cho Ban Tổ Chức.
+        Hãy xác nhận để chúng tôi có thể chuẩn bị chu đáo nhất.
+      </p>
+
+      <div class="rsvp-card reveal">
+        <div class="rsvp-date">10 . 10 . 2026</div>
+        <div class="rsvp-time">18:00</div>
+        <div class="rsvp-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Hội Trường Không Gian Đất Nung</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">HỒN GỐM</div>
+    <p class="footer-text">Chương trình nghệ thuật ceramic 2026</p>
+    <p class="footer-text" style="margin-top: 1rem; font-size: 0.8rem;">© 2026 Ban Tổ Chức. Designed with passion.</p>
+  </footer>
+
+  <script>
+    // Register GSAP plugins
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Create floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.width = (Math.random() * 6 + 2) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.background = ['#B56543', '#D45D3B', '#738A7C', '#8B6B4F'][Math.floor(Math.random() * 4)];
+        container.appendChild(particle);
+        
+        // Animate each particle
+        gsap.to(particle, {
+          opacity: Math.random() * 0.5 + 0.2,
+          y: -100 - Math.random() * 200,
+          x: (Math.random() - 0.5) * 100,
+          duration: Math.random() * 3 + 2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: Math.random() * 2
+        });
+      }
+    }
+
+    // Create ember particles for fire section
+    function createEmbers() {
+      const fireSection = document.querySelector('.fire-section');
+      if (!fireSection) return;
+      
+      for (let i = 0; i < 50; i++) {
+        const ember = document.createElement('div');
+        ember.className = 'ember';
+        ember.style.left = Math.random() * 100 + '%';
+        ember.style.bottom = '0';
+        ember.style.animation = `ember-rise ${Math.random() * 3 + 2}s ease-out infinite`;
+        ember.style.animationDelay = Math.random() * 2 + 's';
+        fireSection.appendChild(ember);
+      }
+      
+      // Add ember animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes ember-rise {
+          0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(-100vh) scale(0);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Hero animations
+    function initHeroAnimations() {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      
+      // Title characters animation
+      tl.to('.title-char', {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        stagger: 0.15,
+        delay: 0.3
+      })
+      .to('.slogan', {
+        opacity: 1,
+        y: 0,
+        duration: 0.8
+      }, '-=0.6')
+      .to('.scroll-indicator', {
+        opacity: 1,
+        duration: 0.5
+      }, '-=0.3');
+    }
+
+    // Scroll-triggered animations
+    function initScrollAnimations() {
+      // Reveal elements
+      gsap.utils.toArray('.reveal').forEach(elem => {
+        gsap.to(elem, {
+          scrollTrigger: {
+            trigger: elem,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out'
+        });
+      });
+
+      // Stage cards
+      gsap.utils.toArray('.stage-card').forEach((card, i) => {
+        gsap.to(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          delay: i * 0.15,
+          ease: 'power2.out'
+        });
+      });
+
+      // Timeline items
+      gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+        gsap.to(item, {
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          delay: i * 0.2,
+          ease: 'power2.out'
+        });
+      });
+
+      // Gallery items
+      gsap.utils.toArray('.gallery-item').forEach((item, i) => {
+        gsap.to(item, {
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          scale: 1,
+          duration: 0.6,
+          delay: i * 0.1,
+          ease: 'power2.out'
+        });
+      });
+
+      // RSVP card
+      gsap.to('.rsvp-card', {
+        scrollTrigger: {
+          trigger: '.rsvp-card',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: 'back.out(1.2)'
+      });
+    }
+
+    // Parallax effect on hero
+    function initParallax() {
+      gsap.to('.bg-shape-1', {
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1
+        },
+        y: -200,
+        scale: 1.2
+      });
+
+      gsap.to('.bg-shape-2', {
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.5
+        },
+        y: -150,
+        scale: 1.1
+      });
+
+      gsap.to('.main-title', {
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1
+        },
+        y: 100,
+        opacity: 0
+      });
+    }
+
+    // Initialize everything
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      createEmbers();
+      initHeroAnimations();
+      initScrollAnimations();
+      initParallax();
+    });
+
+    // Smooth scroll for any anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
