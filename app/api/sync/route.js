@@ -40,14 +40,16 @@ export async function GET() {
     });
 
     const rows = parsedData.data;
-    let updatedCount = 0;
-
+    
+    // Xoá tất cả khách mời cũ
+    await Guest.deleteMany({});
+    
+    // Tạo lại danh sách từ sheet
     const nameKeys = ['TÊN ĐỐI TÁC', 'Tên đối tác', 'Tên', 'Name', 'name'];
-    const companyKeys = ['CÔNG TY', 'Công ty', 'Company', 'company', 'Tổ chức'];
+    const newGuests = [];
 
     for (const row of rows) {
       let name = null;
-      let company = '';
       
       for (const key of nameKeys) {
         if (row[key] && String(row[key]).trim()) {
@@ -56,35 +58,27 @@ export async function GET() {
         }
       }
 
-      for (const key of companyKeys) {
-        if (row[key] && String(row[key]).trim()) {
-          company = String(row[key]).trim();
-          break;
-        }
-      }
-
       if (name) {
         const autoCode = convertToSlug(name);
-
-        await Guest.findOneAndUpdate(
-          { code: autoCode },
-          { 
-            $set: {
-              name,
-              company,
-              updatedAt: new Date()
-            },
-            $setOnInsert: { type: 'individual', rsvp: 'pending' }
-          },
-          { upsert: true, new: true }
-        );
-        updatedCount++;
+        newGuests.push({
+          code: autoCode,
+          name,
+          company: '',
+          type: 'individual',
+          rsvp: 'pending',
+          updatedAt: new Date()
+        });
       }
+    }
+
+    // Chèn tất cả khách mời mới
+    if (newGuests.length > 0) {
+      await Guest.insertMany(newGuests);
     }
 
     return NextResponse.json({
       success: true,
-      message: `Đã đồng bộ ${updatedCount} khách mời từ Google Sheet.`
+      message: `Đã đồng bộ ${newGuests.length} khách mời từ Google Sheet.`
     });
 
   } catch (error) {

@@ -122,7 +122,7 @@ export default function RSVPForm({ code, initialRsvp, initialCount, initialNote 
         <textarea
           value={note}
           onChange={(e) => setNote(e.target.value.slice(0, 200))}
-          placeholder="Lời nhắn..."
+          placeholder="Lời nhắn bạn muốn gửi cho chương trình"
           rows={2}
           className="w-full p-3 rounded-xl text-sm text-center focus:outline-none resize-none"
           style={{ 
@@ -145,7 +145,7 @@ export default function RSVPForm({ code, initialRsvp, initialCount, initialNote 
 
       {/* Message */}
       {message && (
-        <p className="text-center text-sm" style={{ color: messageType === 'success' ? '#738A7C' : '#D45D3B' }}>
+        <p className="text-center text-sm" style={{ color: messageType === 'success' ? '#8BA090' : '#D45D3B' }}>
           {message}
         </p>
       )}

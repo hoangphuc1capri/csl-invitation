@@ -12,6 +12,7 @@ import Lenis from 'lenis';
 import CountdownTimer from './CountdownTimer';
 import RSVPForm from './RSVPForm';
 import ShareSectionWrapper from './ShareSectionWrapper';
+import CopyLinkButton from './CopyLinkButton';
 import { Calendar, MapPin, Share2, CheckCircle2, Shirt } from 'lucide-react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -79,11 +80,11 @@ const styles = `
   }
   
   .glass-card {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 8px 32px 0 rgba(181, 101, 67, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 32px 0 rgba(181, 101, 67, 0.1);
   }
 
   .ceramic-glow {
@@ -539,13 +540,13 @@ function ClubRegisterForm({ clubCode }) {
       </div>
       <div>
         <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: '#9A8B7A' }}>
-          Nhóm / Khóa / Vị trí *
+        MSSV / Mã CBGVNV *
         </label>
         <input
           type="text"
           value={team}
           onChange={e => setTeam(e.target.value)}
-          placeholder="VD: Cựu sinh viên Khóa 2020"
+          placeholder="VD: 225052366"
           required
           className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-all"
           style={{ background: 'rgba(247,243,237,0.6)', border: '1px solid rgba(181,101,67,0.25)', color: '#5D4E3C' }}
@@ -633,6 +634,7 @@ function InvitationContent({ guest }) {
       gsap.set("#persistent-vase-container", { opacity: 0 });
       gsap.set("#invite-card", { y: 50, opacity: 0 });
       gsap.set("#slogan", { opacity: 1, y: 0 });
+      gsap.set("#logo-section", { opacity: 1, y: 0 });
 
       // ---- SECTION 1: HERO PIN ----
       const tlHero = gsap.timeline({
@@ -646,8 +648,9 @@ function InvitationContent({ guest }) {
       });
 
       tlHero
-        .to("#text-hon", { x: isMobile ? -50 : -120, duration: 1, ease: "power1.inOut" }, 0)
-        .to("#text-gom", { x: isMobile ? 50 : 120, duration: 1, ease: "power1.inOut" }, 0)
+        .to("#logo-section", { y: -100, opacity: 0, duration: 0.8, ease: "power1.inOut" }, 0)
+        .to("#text-hon", { x: isMobile ? -50 : -120, y: -50, duration: 1, ease: "power1.inOut" }, 0)
+        .to("#text-gom", { x: isMobile ? 50 : 120, y: -50, duration: 1, ease: "power1.inOut" }, 0)
         .to("#persistent-vase-container", { opacity: 1, duration: 1, ease: "power2.out" }, 0.2)
         .to("#slogan", { opacity: 0, y: -20, duration: 0.5 }, 0.3)
         .to("#invite-card", { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 0.5);
@@ -694,7 +697,7 @@ function InvitationContent({ guest }) {
       <section id="section-1" className="min-h-screen w-full flex flex-col items-center justify-center relative z-10 px-4">
         
         {/* Logo & Năm học */}
-        <div className="flex flex-col items-center mb-6 z-30">
+        <div id="logo-section" className="flex flex-col items-center mb-6 z-30">
           <div className="w-62 md:w-80 h-auto mb-3">
             <Image src="/images/logo-csl-uef.png" alt="Logo UEF - CSL" width={500} height={500} className="w-full h-auto object-contain" />
           </div>
@@ -710,7 +713,7 @@ function InvitationContent({ guest }) {
           <h1 id="text-gom" className="text-6xl md:text-9xl lg:text-[12rem] font-bold tracking-tighter drop-shadow-md text-[#8B6B4F]">GỐM</h1>
         </div>
 
-        <div id="slogan" className="flex flex-col items-center text-center mt-6 gap-1">
+        <div id="slogan" className="flex flex-col items-center text-center mt-1S gap-1">
           <p className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.1em] text-[#8B6B4F] leading-loose italic uppercase">
             ĐỊNH HÌNH BẢN SẮC
           </p>
@@ -732,9 +735,9 @@ function InvitationContent({ guest }) {
           </div>
         </div>
 
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-50 z-10">
-          <div className="w-[1px] h-8 bg-[#B56543]" />
-          <p className="text-[9px] uppercase tracking-widest text-[#B56543] font-sans-modern">Cuộn Xuống</p>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-70 z-10">
+          <div className="w-[2px] h-10 bg-[#B56543]" />
+          <p className="text-sm md:text-base uppercase tracking-widest text-[#B56543] font-semibold font-sans-modern">Cuộn xuống</p>
         </div>
       </section>
 
@@ -779,7 +782,7 @@ function InvitationContent({ guest }) {
               </div>
 
               {/* Bố cục Địa điểm & Bản đồ nhúng */}
-              <div className="glass-card rounded-2xl p-5 shadow-sm border border-[#738A7C]/10 flex flex-col bg-white/20">
+              <div className="glass-card rounded-2xl p-5 shadow-sm border border-[#738A7C]/10 flex flex-col bg-white/50">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-[#738A7C]/10 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5 text-[#738A7C]" />
@@ -849,7 +852,7 @@ function InvitationContent({ guest }) {
                     <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:items-center">
                       {/* Bên trái - nội dung (hoặc trống nếu là item bên phải) */}
                       <div className={`${index % 2 === 0 ? 'text-right' : 'invisible'}`}>
-                        <div className="inline-block bg-white/60 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-[#B56543]/10 hover:shadow-xl hover:border-[#B56543]/30 transition-all duration-300 hover:-translate-y-1">
+                        <div className="inline-block bg-white/80 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-[#B56543]/10 hover:shadow-xl hover:border-[#B56543]/30 transition-all duration-300 hover:-translate-y-1">
                           <p className="text-2xl font-bold text-[#B56543] font-mono tabular-nums mb-1">{item.time}</p>
                           <p className="text-base text-[#5D4E3C] font-medium">{item.title}</p>
                         </div>
@@ -866,7 +869,7 @@ function InvitationContent({ guest }) {
                       
                       {/* Bên phải - nội dung (hoặc trống nếu là item bên trái) */}
                       <div className={`${index % 2 === 1 ? 'text-left' : 'invisible'}`}>
-                        <div className="inline-block bg-white/60 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-[#B56543]/10 hover:shadow-xl hover:border-[#B56543]/30 transition-all duration-300 hover:-translate-y-1">
+                        <div className="inline-block bg-white/80 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-[#B56543]/10 hover:shadow-xl hover:border-[#B56543]/30 transition-all duration-300 hover:-translate-y-1">
                           <p className="text-2xl font-bold text-[#B56543] font-mono tabular-nums mb-1">{item.time}</p>
                           <p className="text-base text-[#5D4E3C] font-medium">{item.title}</p>
                         </div>
@@ -879,7 +882,7 @@ function InvitationContent({ guest }) {
                       <div className="absolute left-0 top-5 w-5 h-5 rounded-full bg-gradient-to-br from-[#B56543] to-[#8B6B4F] shadow-lg border-4 border-[#F7F3ED]" />
                       
                       {/* Card nội dung */}
-                      <div className="bg-white/70 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-[#B56543]/15 hover:shadow-xl hover:border-[#B56543]/40 transition-all duration-300 hover:-translate-y-1">
+                      <div className="bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-[#B56543]/15 hover:shadow-xl hover:border-[#B56543]/40 transition-all duration-300 hover:-translate-y-1">
                         <div className="flex items-baseline gap-3">
                           <p className="text-xl font-bold text-[#B56543] font-mono tabular-nums">{item.time}</p>
                           <p className="text-sm text-[#5D4E3C] font-medium">{item.title}</p>
@@ -971,7 +974,7 @@ function InvitationContent({ guest }) {
                   </div>
                   <span className="absolute bottom-2 left-3 text-[10px] text-[#8B6B4F] font-bold uppercase tracking-wider font-sans-modern">Bản phác thảo Nữ</span>
                 </div>
-                <div className="p-4 flex-1 flex flex-col justify-between bg-white/30">
+                <div className="p-4 flex-1 flex flex-col justify-between bg-white/60">
                   <div>
                     <h4 className="text-xs font-bold text-[#5D4E3C] uppercase tracking-wide mb-1">Quý Cô (Ladies)</h4>
                     <p className="text-[11px] text-[#8B6B4F] leading-relaxed font-sans-modern">
@@ -1017,7 +1020,7 @@ function InvitationContent({ guest }) {
                   </div>
                   <span className="absolute bottom-2 left-3 text-[10px] text-[#8B6B4F] font-bold uppercase tracking-wider font-sans-modern">Bản phác thảo Nam</span>
                 </div>
-                <div className="p-4 flex-1 flex flex-col justify-between bg-white/30">
+                <div className="p-4 flex-1 flex flex-col justify-between bg-white/60">
                   <div>
                     <h4 className="text-xs font-bold text-[#5D4E3C] uppercase tracking-wide mb-1">Quý Ông (Gentlemen)</h4>
                     <p className="text-[11px] text-[#8B6B4F] leading-relaxed font-sans-modern">
@@ -1030,7 +1033,7 @@ function InvitationContent({ guest }) {
             </div>
 
             {/* Bảng màu Palette chủ đạo gợi ý */}
-            <div className="glass-card rounded-xl p-4 border border-[#A8490D]/10 bg-white/20">
+            <div className="glass-card rounded-xl p-4 border border-[#A8490D]/10 bg-white/50">
               <p className="text-[10px] uppercase tracking-widest text-[#9A8B7A] font-bold mb-3 font-sans-modern flex items-center gap-2">
                 <Shirt className="w-3.5 h-3.5" /> BẢNG MÀU GỢI Ý
               </p>
@@ -1103,14 +1106,13 @@ function InvitationContent({ guest }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 relative">
 
           {/* Cột Trái: Form RSVP đăng ký */}
-          <div className="glass-card rounded-2xl p-6 md:p-8 shadow-xl border-t-4 border-t-[#738A7C] bg-white/30 z-20">
+          <div className="glass-card rounded-2xl p-6 md:p-8 shadow-xl border-t-4 border-t-[#738A7C] bg-white/60 z-20">
             {(() => {
               const isClubMaster = guest?.code?.startsWith('clb-') && !guest?.originalClubCode;
               if (isClubMaster) {
                 return (
                   <>
                     <h3 className="text-2xl font-bold mb-2 text-center text-[#5D4E3C]">Xác Nhận Thông Tin</h3>
-                    <p className="text-center text-sm text-[#8B6B4F] mb-6">Điền tên và nhóm để xác nhận tham dự.</p>
                     <ClubRegisterForm clubCode={guest.code} />
                   </>
                 );
@@ -1137,11 +1139,12 @@ function InvitationContent({ guest }) {
           </div>
 
           {/* Cột Phải: Lan tỏa / Chia sẻ thư mời */}
-          <div className="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-center items-center text-center shadow-lg border border-[#738A7C]/20 bg-white/30 z-20">
+          <div className="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-center items-center text-center shadow-lg border border-[#738A7C]/20 bg-white/60 z-20">
             <Share2 className="w-8 h-8 text-[#738A7C] mb-4" />
             <h4 className="font-bold text-[#5D4E3C] mb-2 text-xl">Lan Tỏa Yêu Thương</h4>
-            <p className="text-sm text-[#8B6B4F] mb-6">Chia sẻ khoảnh khắc và tấm thiệp điện tử này đến những người bạn đồng hành của bạn.</p>
-            <div className="w-full max-w-sm">
+            <p className="text-sm text-[#8B6B4F] mb-4">Chia sẻ khoảnh khắc và tấm thiệp điện tử này đến những người bạn đồng hành của bạn.</p>
+            <div className="w-full max-w-sm space-y-3">
+              <CopyLinkButton />
               <ShareSectionWrapper />
             </div>
           </div>
