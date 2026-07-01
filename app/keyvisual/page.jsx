@@ -425,10 +425,11 @@ export default function KeyvisualPage() {
   const [isMuted, setIsMuted] = useState(true);
   const playerReadyRef = useRef(false);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hon-gom.vercel.app';
+  const qrLink = 'https://www.facebook.com/share/v/1DNQfVsoki/';
   const iframeRef = useRef(null);
 
   useEffect(() => {
-    setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=5D4E3C&bgcolor=FDFBF7&data=${encodeURIComponent(siteUrl)}`);
+    setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=5D4E3C&bgcolor=FDFBF7&data=${encodeURIComponent(qrLink)}`);
   }, [siteUrl]);
 
   useEffect(() => {
