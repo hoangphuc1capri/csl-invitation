@@ -35,18 +35,15 @@ export async function GET() {
 
     const parsedData = Papa.parse(csvText, {
       header: true,
-      skipEmptyLines: true,
       transformHeader: (header) => header.trim()
     });
 
     const rows = parsedData.data;
+    // Lặp qua danh sách và sử dụng upsert để giữ nguyên RSVP và dữ liệu CLB
     
-    // Xoá tất cả khách mời cũ
-    await Guest.deleteMany({});
-    
-    // Tạo lại danh sách từ sheet
     const nameKeys = ['TÊN ĐỐI TÁC', 'Tên đối tác', 'Tên', 'Name', 'name'];
-    const newGuests = [];
+    let updatedCount = 0;
+    let insertedCount = 0;
 
     for (const row of rows) {
       let name = null;
@@ -60,25 +57,35 @@ export async function GET() {
 
       if (name) {
         const autoCode = convertToSlug(name);
-        newGuests.push({
-          code: autoCode,
-          name,
-          company: '',
-          type: 'individual',
-          rsvp: 'pending',
-          updatedAt: new Date()
-        });
+        
+        // Kiểm tra xem khách mời đã tồn tại chưa
+        const existingGuest = await Guest.findOne({ code: autoCode });
+        
+        if (!existingGuest) {
+          // Thêm mới nếu chưa tồn tại
+          await Guest.create({
+            code: autoCode,
+            name,
+            company: '',
+            type: 'individual',
+            rsvp: 'pending',
+            updatedAt: new Date()
+          });
+          insertedCount++;
+        } else {
+          // Cập nhật tên nếu đã tồn tại nhưng giữ nguyên các trường khác (rsvp, etc)
+          await Guest.updateOne(
+            { code: autoCode },
+            { $set: { name, updatedAt: new Date() } }
+          );
+          updatedCount++;
+        }
       }
-    }
-
-    // Chèn tất cả khách mời mới
-    if (newGuests.length > 0) {
-      await Guest.insertMany(newGuests);
     }
 
     return NextResponse.json({
       success: true,
-      message: `Đã đồng bộ ${newGuests.length} khách mời từ Google Sheet.`
+      message: `Đã đồng bộ thành công. Thêm mới: ${insertedCount}, Cập nhật: ${updatedCount} khách mời.`
     });
 
   } catch (error) {

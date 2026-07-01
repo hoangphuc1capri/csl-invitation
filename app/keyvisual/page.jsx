@@ -76,26 +76,155 @@ const styles = `
     0% { height: 20%; }
     100% { height: 100%; }
   }
+
+  /* Water flow animation */
+  @keyframes waterFlow {
+    0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(100vh) translateX(20px); opacity: 0; }
+  }
+
+  /* Fire ember rising animation */
+  @keyframes fireRise {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(var(--drift)) scale(0.3); opacity: 0; }
+  }
+
+  .water-drop {
+    position: fixed;
+    width: 4px;
+    height: 12px;
+    background: linear-gradient(180deg, rgba(135,206,235,0.8) 0%, rgba(70,130,180,0.4) 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: waterFlow linear infinite;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .fire-ember {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #FF6030 0%, #D45D3B 50%, transparent 100%);
+    border-radius: 50%;
+    animation: fireRise linear infinite;
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: 0 0 10px #FF6030, 0 0 20px #D45D3B;
+  }
 `;
+
+// Water Droplets Component
+function WaterDroplets() {
+  const [droplets, setDroplets] = useState([]);
+
+  useEffect(() => {
+    setDroplets(
+      Array.from({ length: 30 }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        delay: Math.random() * 8,
+        duration: 6 + Math.random() * 4,
+        size: 3 + Math.random() * 4
+      }))
+    );
+  }, []);
+
+  return (
+    <>
+      {droplets.map((drop) => (
+        <div
+          key={drop.id}
+          className="water-drop"
+          style={{
+            left: `${drop.left}%`,
+            top: '-20px',
+            animationDelay: `${drop.delay}s`,
+            animationDuration: `${drop.duration}s`,
+            width: `${drop.size}px`,
+            height: `${drop.size * 3}px`
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+// Fire Embers Component
+function FireEmbers() {
+  const [embers, setEmbers] = useState([]);
+
+  useEffect(() => {
+    setEmbers(
+      Array.from({ length: 40 }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        bottom: Math.random() * 60,
+        delay: Math.random() * 5,
+        duration: 3 + Math.random() * 3,
+        drift: (Math.random() - 0.5) * 100
+      }))
+    );
+  }, []);
+
+  return (
+    <>
+      {embers.map((ember) => (
+        <div
+          key={ember.id}
+          className="fire-ember"
+          style={{
+            left: `${ember.left}%`,
+            bottom: `${ember.bottom}%`,
+            animationDelay: `${ember.delay}s`,
+            animationDuration: `${ember.duration}s`,
+            '--drift': `${ember.drift}px`
+          }}
+        />
+      ))}
+    </>
+  );
+}
 
 function OptimizedSparkles() {
   return (
     <>
+      {/* Original sparkles - kept for base ambience */}
       <Sparkles
-        count={40}
+        count={30}
         scale={8}
-        size={1.5}
-        speed={0.1}
-        opacity={0.4}
+        size={1.2}
+        speed={0.08}
+        opacity={0.3}
         color="#F5F0E8"
       />
+      {/* Fire embers - warm orange/red rising sparks */}
       <Sparkles
-        count={15}
+        count={60}
         scale={6}
-        size={1.0}
-        speed={0.15}
-        opacity={0.3}
-        color="#B8D4D8"
+        size={2}
+        speed={0.3}
+        opacity={0.8}
+        color="#FF6030"
+      />
+      <Sparkles
+        count={40}
+        scale={5}
+        size={1.5}
+        speed={0.25}
+        opacity={0.6}
+        color="#D45D3B"
+      />
+      {/* Water droplets - cool blue falling particles */}
+      <Sparkles
+        count={35}
+        scale={10}
+        size={1.8}
+        speed={0.2}
+        opacity={0.5}
+        color="#87CEEB"
       />
     </>
   );
@@ -112,8 +241,8 @@ function ProceduralVase({ vaseRef, materialRef }) {
     const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
     gradient.addColorStop(0.0, '#FFFDF9');
     gradient.addColorStop(0.3, '#F5ECE1');
-    gradient.addColorStop(0.7, '#D7C4B7');
-    gradient.addColorStop(1.0, '#B5A296');
+    gradient.addColorStop(0.7, '#E8DCC8');
+    gradient.addColorStop(1.0, '#D4C4B0');
 
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -185,11 +314,14 @@ function ProceduralVase({ vaseRef, materialRef }) {
         <latheGeometry args={[points, 64]} />
         <meshPhysicalMaterial
           ref={materialRef}
-          color="#B56543"
+          color="#F5F0E8"
+          emissive="#E8DCC8"
+          emissiveIntensity={0.05}
           map={patternTexture}
-          roughness={0.9}
-          metalness={0.0}
-          clearcoat={0.0}
+          roughness={0.15}
+          metalness={0.05}
+          clearcoat={0.8}
+          clearcoatRoughness={0.1}
           side={THREE.DoubleSide}
           onBeforeCompile={(shader) => {
             shader.uniforms.uTransition = { value: 0 };
@@ -199,8 +331,8 @@ function ProceduralVase({ vaseRef, materialRef }) {
               '#include <map_fragment>',
               `
               #include <map_fragment>
-              vec3 clayColor = vec3(0.71, 0.40, 0.26);
-              diffuseColor.rgb = mix(clayColor, diffuseColor.rgb, uTransition);
+              vec3 creamColor = vec3(0.96, 0.94, 0.91);
+              diffuseColor.rgb = mix(creamColor, diffuseColor.rgb, uTransition);
               `
             );
           }}
@@ -230,14 +362,14 @@ function SceneController() {
     const transitionVal = { progress: 0 };
     const tl = gsap.timeline();
     
-    tl.to(camera.position, { x: isMobile ? 0 : -0.8, y: 0.2, z: isMobile ? 5.2 : 3.8, duration: 2.2, ease: "power2.out" }, 0)
+    tl.to(camera.position, { x: isMobile ? 0 : 1.5, y: 0.2, z: isMobile ? 5.2 : 4.2, duration: 2.2, ease: "power2.out" }, 0)
       .to(vaseRef.current.rotation, { y: Math.PI * 2.2, duration: 2.5, ease: "power2.out" }, 0)
-      .to(materialRef.current.color, { r: 1, g: 1, b: 1, duration: 2 }, 0.5)
+      .to(materialRef.current.color, { r: 0.96, g: 0.94, b: 0.91, duration: 2 }, 0.5)
       .to(materialRef.current, {
-        roughness: 0.08,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        metalness: 0.02,
+        roughness: 0.15,
+        clearcoat: 0.8,
+        clearcoatRoughness: 0.1,
+        metalness: 0.05,
         duration: 2
       }, 0.5)
       .to(transitionVal, {
@@ -291,13 +423,28 @@ function SceneController() {
 export default function KeyvisualPage() {
   const [qrCodeUrl, setQrCodeUrl] = useState('');
   const [isMuted, setIsMuted] = useState(true);
+  const playerReadyRef = useRef(false);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hon-gom.vercel.app';
   const iframeRef = useRef(null);
 
   useEffect(() => {
-    // Sử dụng API QR Code cộng đồng ổn định, xuất ra mã QR tiệp màu với thiết kế
     setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=5D4E3C&bgcolor=FDFBF7&data=${encodeURIComponent(siteUrl)}`);
   }, [siteUrl]);
+
+  useEffect(() => {
+    const handleMessage = (event) => {
+      if (event.source === iframeRef.current?.contentWindow) {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.event === 'onReady') {
+            playerReadyRef.current = true;
+          }
+        } catch (e) {}
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
 
   useEffect(() => {
     const styleId = 'keyvisual-styles-single-final';
@@ -308,37 +455,45 @@ export default function KeyvisualPage() {
       document.head.appendChild(styleEl);
     }
 
-    // Hiệu ứng xuất hiện mượt mà khi load trang
-    gsap.fromTo("#editorial-content", 
+    gsap.fromTo("#main-title-left",
       { opacity: 0, x: -40 },
       { opacity: 1, x: 0, duration: 1.5, ease: "power2.out", delay: 0.2 }
     );
 
-    gsap.fromTo("#qr-card-container", 
+    gsap.fromTo("#qr-card-container",
       { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 1.5, ease: "power2.out", delay: 0.4 }
+      { opacity: 1, y: 0, duration: 1.5, ease: "power2.out", delay: 0.5 }
     );
 
-    // Bắt đầu lắng nghe tương tác đầu tiên để kích hoạt nhạc tự động
-    const handleFirstInteraction = () => {
-      if (iframeRef.current) {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
-          '*'
-        );
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-          '*'
-        );
-        setIsMuted(false);
-      }
-      window.removeEventListener('click', handleFirstInteraction);
-      window.removeEventListener('touchstart', handleFirstInteraction);
-    };
+    gsap.fromTo(".recap-text", 
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 1.2, ease: "power2.out", delay: 0.4 }
+    );
+  }, []);
 
+  const handleFirstInteraction = () => {
+    if (iframeRef.current) {
+      setTimeout(() => {
+        if (iframeRef.current) {
+          iframeRef.current.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
+            '*'
+          );
+          iframeRef.current.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+            '*'
+          );
+          setIsMuted(false);
+        }
+      }, 500);
+    }
+    window.removeEventListener('click', handleFirstInteraction);
+    window.removeEventListener('touchstart', handleFirstInteraction);
+  };
+
+  useEffect(() => {
     window.addEventListener('click', handleFirstInteraction);
     window.addEventListener('touchstart', handleFirstInteraction);
-
     return () => {
       window.removeEventListener('click', handleFirstInteraction);
       window.removeEventListener('touchstart', handleFirstInteraction);
@@ -346,7 +501,7 @@ export default function KeyvisualPage() {
   }, []);
 
   const toggleSound = () => {
-    if (!iframeRef.current) return;
+    if (!iframeRef.current || !playerReadyRef.current) return;
     const player = iframeRef.current;
     const command = isMuted ? 'unMute' : 'mute';
     player.contentWindow.postMessage(
@@ -359,8 +514,14 @@ export default function KeyvisualPage() {
   return (
     <div className="relative w-full h-screen bg-[#FDFBF7] overflow-hidden flex flex-col justify-between">
       <div className="ceramic-texture-overlay" />
+      
+      {/* CSS Fire Embers */}
+      <FireEmbers />
+      
+      {/* CSS Water Droplets */}
+      <WaterDroplets />
 
-      {/* BACKGROUND 3D CANVAS - Đặt chế độ không chặn thao tác click chuột của nút âm thanh và nút QR */}
+      {/* BACKGROUND 3D CANVAS */}
       <div className="absolute inset-0 z-0 w-full h-full pointer-events-none">
         <Canvas shadows dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
           <Suspense fallback={null}>
@@ -372,7 +533,7 @@ export default function KeyvisualPage() {
       {/* YouTube Iframe Audio Player */}
       <iframe
         ref={iframeRef}
-        src="https://www.youtube.com/embed/5qap5aO4i9A?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=1&playlist=5qap5aO4i9A"
+        src="https://www.youtube.com/embed/9xd8lkDnOLM?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=1&playlist=9xd8lkDnOLM"
         title="Background Music"
         allow="autoplay"
         className="hidden"
@@ -381,113 +542,97 @@ export default function KeyvisualPage() {
 
       {/* HEADER */}
       <header className="relative z-10 w-full flex items-center justify-between px-6 pt-8 md:px-16 lg:px-24">
-        <div className="w-32 md:w-44">
-          <Image 
-            src="/images/logo-csl-uef.png" 
-            alt="Logo UEF - CSL" 
-            width={250} 
-            height={80} 
-            className="w-full h-auto object-contain brightness-95" 
+        <div className="w-52 md:w-64">
+          <Image
+            src="/images/logo-csl-uef.png"
+            alt="Logo UEF - CSL"
+            width={350}
+            height={112}
+            className="w-full h-auto object-contain"
           />
         </div>
-        <div className="text-right text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase">
+        <div className="text-right text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-grandeur">
           Art Exhibition 2026
         </div>
       </header>
 
       {/* MAIN KEYVISUAL GRID */}
       <main className="relative z-10 w-full px-6 md:px-16 lg:px-24 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[60vh]">
           
-          {/* Left Block: Description */}
-          <div id="editorial-content" className="lg:col-span-6 space-y-6 text-left max-w-xl opacity-0">
-            <div className="space-y-1">
-              <span className="text-xs md:text-sm font-bold tracking-widest text-[#738A7C] uppercase bg-[#738A7C]/10 px-3 py-1.5 rounded-full inline-block">
-                Triển lãm nghệ thuật
-              </span>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#5D4E3C] leading-none">
-                HỒN <span className="font-display italic font-light text-[#B56543]">Gốm</span>
+          {/* Left: Title */}
+          <div id="main-title-left" className="lg:col-span-4 text-left opacity-0">
+            <div className="space-y-2">
+              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
+                HỒN GỐM
               </h1>
             </div>
-            
-            <p className="text-sm md:text-base leading-relaxed text-[#786955] font-light">
-              Nơi di sản văn hoá tìm thấy nhịp đập hiện đại. Trải nghiệm hành trình của đất nung qua ngọn lửa lớn để tôn vinh và bộc lộ những góc cạnh cá tính khác biệt nhất trong tâm hồn.
-            </p>
-
-            <div className="pt-2 flex items-center gap-3 text-xs md:text-sm text-[#738A7C] font-semibold">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#738A7C]" />
-              Sự kiện mở cửa tự do đón tiếp khách tham quan
-            </div>
           </div>
 
-          {/* Right Block: QR Code Card */}
-          <div id="qr-card-container" className="lg:col-span-6 flex justify-center lg:justify-end opacity-0">
-            <div className="glass-card rounded-[32px] p-6 md:p-8 text-center max-w-xs md:max-w-sm w-full relative group transition-all duration-500 hover:scale-[1.02]">
-              
-              {/* Corner Flourishes */}
-              <div className="absolute top-4 left-4 w-10 h-10 border-l border-t border-[#B56543]/40 rounded-tl-xl transition-all group-hover:w-14 group-hover:h-14" />
-              <div className="absolute top-4 right-4 w-10 h-10 border-r border-t border-[#B56543]/40 rounded-tr-xl transition-all group-hover:w-14 group-hover:h-14" />
-              <div className="absolute bottom-4 left-4 w-10 h-10 border-l border-b border-[#B56543]/40 rounded-bl-xl transition-all group-hover:w-14 group-hover:h-14" />
-              <div className="absolute bottom-4 right-4 w-10 h-10 border-r border-b border-[#B56543]/40 rounded-br-xl transition-all group-hover:w-14 group-hover:h-14" />
+          {/* Center: Empty space for 3D vase to overlap */}
+          <div className="lg:col-span-4" />
 
-              <div className="space-y-1 relative z-10">
-                <h3 className="text-xl md:text-2xl font-bold tracking-tight text-[#5D4E3C]">
-                  LỜI MỜI DANH DỰ
-                </h3>
-                <p className="text-xs text-[#8B6B4F]/80 tracking-wide">
-                  Quét mã để nhận thiệp điện tử
-                </p>
-              </div>
+          {/* Right: QR Code */}
+          <div className="lg:col-span-4 flex flex-col items-end space-y-6">
+            {/* QR Code Card - Small */}
+            <div id="qr-card-container" className="opacity-0">
+              <div className="glass-card rounded-[30px] p-6 md:p-8 text-center relative group transition-all duration-500 hover:scale-[1.02]">
+                
+                {/* Corner Flourishes */}
+                <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#B56543]/40 rounded-tl-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#B56543]/40 rounded-tr-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#B56543]/40 rounded-bl-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#B56543]/40 rounded-br-xl transition-all group-hover:w-10 group-hover:h-10" />
 
-              {/* QR Image Frame */}
-              <div className="my-6 mx-auto w-44 h-44 md:w-52 md:h-52 bg-[#FDFBF7]/90 rounded-2xl p-3 shadow-inner border-2 border-[#B56543]/20 relative z-10">
-                {qrCodeUrl ? (
-                  <Image 
-                    src={qrCodeUrl}
-                    alt="QR Code"
-                    width={256}
-                    height={256}
-                    className="w-full h-full object-contain"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-10 h-10 border-4 border-[#B56543] border-t-transparent rounded-full animate-spin" />
+                {/* Recap Text */}
+                <div className="recap-text space-y-1 mb-4 opacity-0">
+                  <h3 className="text-lg md:text-xl lg:text-2xl font-bold tracking-tight text-[#5D4E3C] font-grandeur">
+                    Recap một năm
+                  </h3>
+                  <p className="text-xs md:text-sm text-[#8B6B4F]/90 tracking-wide font-light">
+                    Nơi những kí ức một năm qua
+                  </p>
+                </div>
+
+                {/* QR Image Frame */}
+                <div className="my-4 mx-auto w-[55vh] h-[55vh] max-w-[420px] max-h-[420px] md:max-w-[480px] md:max-h-[480px] bg-[#FDFBF7]/90 rounded-2xl p-3 shadow-inner border-2 border-[#B56543]/20 relative z-10">
+                  {qrCodeUrl ? (
+                    <Image 
+                      src={qrCodeUrl}
+                      alt="QR Code"
+                      width={180}
+                      height={180}
+                      className="w-full h-full object-contain"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <div className="w-8 h-8 border-4 border-[#B56543] border-t-transparent rounded-full animate-spin" />
+                    </div>
+                  )}
+                </div>
+
+               
+             
+
+                {/* Sound Toggle */}
+                <div className="recap-text opacity-0 mt-4 pt-4 border-t border-[#B56543]/20">
+                  <div className="flex items-center justify-center gap-2 text-[#8B6B4F]/80">
+                    <button
+                      onClick={toggleSound}
+                      className="flex items-center gap-2 hover:text-[#B56543] transition-colors"
+                    >
+                      <span className="text-xs md:text-sm font-medium">{isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}</span>
+                      <div className="flex items-end h-4 gap-[2px]">
+                        <span className="sound-bar" style={{ animationDelay: '0s', animationPlayState: isMuted ? 'paused' : 'running' }} />
+                        <span className="sound-bar" style={{ animationDelay: '0.2s', animationDuration: '0.8s', animationPlayState: isMuted ? 'paused' : 'running' }} />
+                        <span className="sound-bar" style={{ animationDelay: '0.4s', animationDuration: '1.2s', animationPlayState: isMuted ? 'paused' : 'running' }} />
+                      </div>
+                    </button>
                   </div>
-                )}
+                </div>
               </div>
-
-              {/* URL */}
-              <p className="text-xs text-[#9A8B7A] mt-2 font-sans-modern truncate max-w-full px-2 relative z-10">
-                {siteUrl}
-              </p>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Area: Event Info & Sound Control */}
-        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4 mt-auto">
-          
-          {/* Left: Interactive Sound Controller */}
-          <button 
-            onClick={toggleSound}
-            className="flex items-center gap-3 bg-[#5D4E3C]/5 hover:bg-[#5D4E3C]/10 border border-[#5D4E3C]/20 px-5 py-2.5 rounded-full transition-all duration-300"
-          >
-            <div className="flex items-end gap-1 h-4">
-              <span className={`sound-bar ${isMuted ? 'paused' : ''}`} style={{ animationDelay: '0.1s', animationPlayState: isMuted ? 'paused' : 'running' }} />
-              <span className="sound-bar" style={{ animationDelay: '0.3s', animationDuration: '0.8s', animationPlayState: isMuted ? 'paused' : 'running' }} />
-              <span className="sound-bar" style={{ animationDuration: '1.2s', animationDelay: '0.1s' }} />
-            </div>
-            <span className="text-xs md:text-sm font-semibold text-[#5D4E3C]">
-              {isMuted ? 'Bật âm thanh triển lãm' : 'Tắt âm thanh'}
-            </span>
-          </button>
-
-          {/* Right: Metadata */}
-          <div className="glass-card rounded-2xl px-6 py-3">
-            <p className="text-xs md:text-sm font-semibold text-[#5D4E3C]">
-              🕕 18:00 • 📅 03/07/2026 • 📍 Tầng 4, UEF
-            </p>
           </div>
         </div>
       </main>
