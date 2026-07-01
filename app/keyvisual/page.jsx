@@ -191,7 +191,6 @@ function FireEmbers() {
 function OptimizedSparkles() {
   return (
     <>
-      {/* Original sparkles - kept for base ambience */}
       <Sparkles
         count={30}
         scale={8}
@@ -200,7 +199,6 @@ function OptimizedSparkles() {
         opacity={0.3}
         color="#F5F0E8"
       />
-      {/* Fire embers - warm orange/red rising sparks */}
       <Sparkles
         count={60}
         scale={6}
@@ -217,7 +215,6 @@ function OptimizedSparkles() {
         opacity={0.6}
         color="#D45D3B"
       />
-      {/* Water droplets - cool blue falling particles */}
       <Sparkles
         count={35}
         scale={10}
@@ -362,7 +359,8 @@ function SceneController() {
     const transitionVal = { progress: 0 };
     const tl = gsap.timeline();
     
-    tl.to(camera.position, { x: isMobile ? 0 : 1.5, y: 0.2, z: isMobile ? 5.2 : 4.2, duration: 2.2, ease: "power2.out" }, 0)
+    // Tăng camera trục X lên 2.05 để đẩy bình 3D lùi thêm về phía bên trái màn hình
+    tl.to(camera.position, { x: isMobile ? 0 : 2.2, y: 0.15, z: isMobile ? 5.2 : 4.2, duration: 2.2, ease: "power2.out" }, 0)
       .to(vaseRef.current.rotation, { y: Math.PI * 2.2, duration: 2.5, ease: "power2.out" }, 0)
       .to(materialRef.current.color, { r: 0.96, g: 0.94, b: 0.91, duration: 2 }, 0.5)
       .to(materialRef.current, {
@@ -429,7 +427,7 @@ export default function KeyvisualPage() {
   const iframeRef = useRef(null);
 
   useEffect(() => {
-    setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=5D4E3C&bgcolor=FDFBF7&data=${encodeURIComponent(qrLink)}`);
+    setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=600x600&color=5D4E3C&bgcolor=FDFBF7&data=${encodeURIComponent(qrLink)}`);
   }, [siteUrl]);
 
   useEffect(() => {
@@ -456,8 +454,13 @@ export default function KeyvisualPage() {
       document.head.appendChild(styleEl);
     }
 
-    gsap.fromTo("#main-title-left",
-      { opacity: 0, x: -40 },
+    gsap.fromTo("#title-hon",
+      { opacity: 0, x: -50 },
+      { opacity: 1, x: 0, duration: 1.5, ease: "power2.out", delay: 0.2 }
+    );
+
+    gsap.fromTo("#title-gom",
+      { opacity: 0, x: 50 },
       { opacity: 1, x: 0, duration: 1.5, ease: "power2.out", delay: 0.2 }
     );
 
@@ -534,7 +537,7 @@ export default function KeyvisualPage() {
       {/* YouTube Iframe Audio Player */}
       <iframe
         ref={iframeRef}
-        src="https://www.youtube.com/embed/9xd8lkDnOLM?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=1&playlist=9xd8lkDnOLM"
+        src="https://www.youtube.com/embed/5qap5aO4i9A?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=5qap5aO4i9A"
         title="Background Music"
         allow="autoplay"
         className="hidden"
@@ -561,33 +564,48 @@ export default function KeyvisualPage() {
       <main className="relative z-10 w-full px-6 md:px-16 lg:px-24 my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[60vh]">
           
-          {/* Left: Title */}
-          <div id="main-title-left" className="lg:col-span-4 text-left opacity-0">
-            <div className="space-y-2">
-              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
-                HỒN GỐM
-              </h1>
+          {/* ==========================================
+              PANEL BÊN TRÁI (col-span-7): HỒN [bình 3D] GỐM
+             ========================================== */}
+          <div className="lg:col-span-7 w-full flex flex-col justify-center">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
+              
+              {/* Chữ HỒN */}
+              <div id="title-hon" className="w-full sm:w-1/3 text-center sm:text-right opacity-0">
+                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
+                  HỒN
+                </h1>
+              </div>
+
+              {/* Khoảng trống cho Bình hoa 3D ở giữa */}
+              <div className="w-full sm:w-1/3 h-[250px] sm:h-[400px] pointer-events-none" />
+
+              {/* Chữ GỐM */}
+              <div id="title-gom" className="w-full sm:w-1/3 text-center sm:text-left opacity-0">
+                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
+                  GỐM
+                </h1>
+              </div>
+
             </div>
           </div>
 
-          {/* Center: Empty space for 3D vase to overlap */}
-          <div className="lg:col-span-4" />
-
-          {/* Right: QR Code */}
-          <div className="lg:col-span-4 flex flex-col items-end space-y-6">
-            {/* QR Code Card - Small */}
-            <div id="qr-card-container" className="opacity-0">
-              <div className="glass-card rounded-[30px] p-6 md:p-8 text-center relative group transition-all duration-500 hover:scale-[1.02]">
+          {/* ==========================================
+              PANEL BÊN PHẢI (col-span-5): KHUNG QR CODE SIÊU KHỔNG LỒ
+             ========================================== */}
+          <div className="lg:col-span-5 w-full flex flex-col items-center lg:items-end">
+            <div id="qr-card-container" className="opacity-0 w-full max-w-[380px] md:max-w-[480px] lg:max-w-[580px]">
+              <div className="glass-card rounded-[36px] p-5 md:p-6 text-center relative group transition-all duration-500 hover:scale-[1.01]">
                 
                 {/* Corner Flourishes */}
-                <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#B56543]/40 rounded-tl-xl transition-all group-hover:w-10 group-hover:h-10" />
-                <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#B56543]/40 rounded-tr-xl transition-all group-hover:w-10 group-hover:h-10" />
-                <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#B56543]/40 rounded-bl-xl transition-all group-hover:w-10 group-hover:h-10" />
-                <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#B56543]/40 rounded-br-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute top-5 left-5 w-8 h-8 border-l-2 border-t-2 border-[#B56543]/40 rounded-tl-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute top-5 right-5 w-8 h-8 border-r-2 border-t-2 border-[#B56543]/40 rounded-tr-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute bottom-5 left-5 w-8 h-8 border-l-2 border-b-2 border-[#B56543]/40 rounded-bl-xl transition-all group-hover:w-10 group-hover:h-10" />
+                <div className="absolute bottom-5 right-5 w-8 h-8 border-r-2 border-b-2 border-[#B56543]/40 rounded-br-xl transition-all group-hover:w-10 group-hover:h-10" />
 
                 {/* Recap Text */}
-                <div className="recap-text space-y-1 mb-4 opacity-0">
-                  <h3 className="text-lg md:text-xl lg:text-2xl font-bold tracking-tight text-[#5D4E3C] font-grandeur">
+                <div className="recap-text space-y-2 mb-5 opacity-0">
+                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#5D4E3C] font-grandeur">
                     Recap một năm
                   </h3>
                   <p className="text-xs md:text-sm text-[#8B6B4F]/90 tracking-wide font-light">
@@ -596,13 +614,13 @@ export default function KeyvisualPage() {
                 </div>
 
                 {/* QR Image Frame */}
-                <div className="my-4 mx-auto w-[55vh] h-[55vh] max-w-[420px] max-h-[420px] md:max-w-[480px] md:max-h-[480px] bg-[#FDFBF7]/90 rounded-2xl p-3 shadow-inner border-2 border-[#B56543]/20 relative z-10">
+                <div className="my-5 mx-auto w-full aspect-square max-w-[280px] md:max-w-[380px] lg:max-w-[450px] bg-[#FDFBF7]/90 rounded-2xl p-4 shadow-inner border-2 border-[#B56543]/20 relative z-10">
                   {qrCodeUrl ? (
                     <Image 
                       src={qrCodeUrl}
                       alt="QR Code"
-                      width={180}
-                      height={180}
+                      width={450}
+                      height={450}
                       className="w-full h-full object-contain"
                       unoptimized
                     />
@@ -613,18 +631,15 @@ export default function KeyvisualPage() {
                   )}
                 </div>
 
-               
-             
-
                 {/* Sound Toggle */}
-                <div className="recap-text opacity-0 mt-4 pt-4 border-t border-[#B56543]/20">
+                <div className="recap-text opacity-0 mt-5 pt-5 border-t border-[#B56543]/20">
                   <div className="flex items-center justify-center gap-2 text-[#8B6B4F]/80">
                     <button
                       onClick={toggleSound}
-                      className="flex items-center gap-2 hover:text-[#B56543] transition-colors"
+                      className="flex items-center gap-3 hover:text-[#B56543] transition-colors"
                     >
-                      <span className="text-xs md:text-sm font-medium">{isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}</span>
-                      <div className="flex items-end h-4 gap-[2px]">
+                      <span className="text-xs md:text-sm font-semibold">{isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}</span>
+                      <div className="flex items-end h-4 gap-[2.5px]">
                         <span className="sound-bar" style={{ animationDelay: '0s', animationPlayState: isMuted ? 'paused' : 'running' }} />
                         <span className="sound-bar" style={{ animationDelay: '0.2s', animationDuration: '0.8s', animationPlayState: isMuted ? 'paused' : 'running' }} />
                         <span className="sound-bar" style={{ animationDelay: '0.4s', animationDuration: '1.2s', animationPlayState: isMuted ? 'paused' : 'running' }} />
@@ -635,6 +650,7 @@ export default function KeyvisualPage() {
               </div>
             </div>
           </div>
+
         </div>
       </main>
     </div>
