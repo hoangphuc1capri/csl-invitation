@@ -537,7 +537,7 @@ export default function KeyvisualPage() {
       {/* YouTube Iframe Audio Player */}
       <iframe
         ref={iframeRef}
-        src="https://www.youtube.com/embed/5qap5aO4i9A?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=5qap5aO4i9A"
+        src="https://www.youtube.com/embed/9xd8lkDnOLM?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=9xd8lkDnOLM"
         title="Background Music"
         allow="autoplay"
         className="hidden"
@@ -546,7 +546,7 @@ export default function KeyvisualPage() {
 
       {/* HEADER */}
       <header className="relative z-10 w-full flex items-center justify-between px-6 pt-8 md:px-16 lg:px-24">
-        <div className="w-52 md:w-64">
+        <div className="w-48 md:w-58">
           <Image
             src="/images/logo-csl-uef.png"
             alt="Logo UEF - CSL"
