@@ -527,11 +527,13 @@ export default function KeyvisualPage() {
 
       {/* BACKGROUND 3D CANVAS */}
       <div className="absolute inset-0 z-0 w-full h-full pointer-events-none">
-        <Canvas shadows dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
-          <Suspense fallback={null}>
-            <SceneController />
-          </Suspense>
-        </Canvas>
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[20vw] h-[20vw] max-w-[280px] max-h-[280px] min-w-[120px] min-h-[120px] xl:w-[18vw] xl:max-w-[320px] xl:min-w-[150px]">
+          <Canvas shadows dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
+            <Suspense fallback={null}>
+              <SceneController />
+            </Suspense>
+          </Canvas>
+        </div>
       </div>
 
       {/* YouTube Iframe Audio Player */}
@@ -545,8 +547,8 @@ export default function KeyvisualPage() {
       />
 
       {/* HEADER */}
-      <header className="relative z-10 w-full flex items-center justify-between px-6 pt-8 md:px-16 lg:px-24">
-        <div className="w-48 md:w-58">
+      <header className="relative z-10 w-full flex items-center justify-between px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 pt-8 md:pt-12 lg:pt-16">
+        <div className="w-52 md:w-64 lg:w-72 xl:w-80 2xl:w-96">
           <Image
             src="/images/logo-csl-uef.png"
             alt="Logo UEF - CSL"
@@ -555,102 +557,91 @@ export default function KeyvisualPage() {
             className="w-full h-auto object-contain"
           />
         </div>
-        <div className="text-right text-xs md:text-sm font-semibold tracking-widest text-[#B56543] uppercase font-grandeur">
+        <div className="text-right text-sm md:text-base lg:text-lg xl:text-xl 2xl:text-2xl font-semibold tracking-widest text-[#B56543] uppercase font-grandeur">
           Art Exhibition 2026
         </div>
       </header>
 
       {/* MAIN KEYVISUAL GRID */}
-      <main className="relative z-10 w-full px-6 md:px-16 lg:px-24 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[60vh]">
-          
-          {/* ==========================================
-              PANEL BÊN TRÁI (col-span-7): HỒN [bình 3D] GỐM
-             ========================================== */}
-          <div className="lg:col-span-7 w-full flex flex-col justify-center">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
-              
-              {/* Chữ HỒN */}
-              <div id="title-hon" className="w-full sm:w-1/3 text-center sm:text-right opacity-0">
-                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
-                  HỒN
-                </h1>
-              </div>
-
-              {/* Khoảng trống cho Bình hoa 3D ở giữa */}
-              <div className="w-full sm:w-1/3 h-[250px] sm:h-[400px] pointer-events-none" />
-
-              {/* Chữ GỐM */}
-              <div id="title-gom" className="w-full sm:w-1/3 text-center sm:text-left opacity-0">
-                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
-                  GỐM
-                </h1>
-              </div>
-
+      <main className="relative z-10 w-full px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 h-screen flex flex-col items-center justify-center gap-6 md:gap-10 xl:gap-12">
+        
+        {/* Center: Horizontal Title with 3D Vase in Center */}
+        <div id="main-title-left" className="flex items-center justify-center opacity-0">
+          <div className="flex items-center">
+            {/* Left Part: HỒN */}
+            <div className="text-right">
+              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[11rem] 2xl:text-[13rem] font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
+                HỒN
+              </h1>
+            </div>
+            
+            {/* Center: 3D Vase Space */}
+            <div className="w-[20vw] h-[20vw] max-w-[280px] max-h-[280px] min-w-[120px] min-h-[120px] xl:w-[18vw] xl:max-w-[320px] xl:min-w-[150px] relative pointer-events-none" />
+            
+            {/* Right Part: GỐM */}
+            <div className="text-left">
+              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[11rem] 2xl:text-[13rem] font-black tracking-tighter text-[#5D4E3C] leading-none font-grandeur">
+                GỐM
+              </h1>
             </div>
           </div>
+        </div>
 
-          {/* ==========================================
-              PANEL BÊN PHẢI (col-span-5): KHUNG QR CODE SIÊU KHỔNG LỒ
-             ========================================== */}
-          <div className="lg:col-span-5 w-full flex flex-col items-center lg:items-end">
-            <div id="qr-card-container" className="opacity-0 w-full max-w-[380px] md:max-w-[480px] lg:max-w-[580px]">
-              <div className="glass-card rounded-[36px] p-5 md:p-6 text-center relative group transition-all duration-500 hover:scale-[1.01]">
-                
-                {/* Corner Flourishes */}
-                <div className="absolute top-5 left-5 w-8 h-8 border-l-2 border-t-2 border-[#B56543]/40 rounded-tl-xl transition-all group-hover:w-10 group-hover:h-10" />
-                <div className="absolute top-5 right-5 w-8 h-8 border-r-2 border-t-2 border-[#B56543]/40 rounded-tr-xl transition-all group-hover:w-10 group-hover:h-10" />
-                <div className="absolute bottom-5 left-5 w-8 h-8 border-l-2 border-b-2 border-[#B56543]/40 rounded-bl-xl transition-all group-hover:w-10 group-hover:h-10" />
-                <div className="absolute bottom-5 right-5 w-8 h-8 border-r-2 border-b-2 border-[#B56543]/40 rounded-br-xl transition-all group-hover:w-10 group-hover:h-10" />
+        {/* QR Code Section - Below Title */}
+        <div id="qr-card-container" className="opacity-0">
+          <div className="glass-card rounded-[36px] p-6 md:p-8 xl:p-10 2xl:p-12 text-center relative group transition-all duration-500 hover:scale-[1.01]">
+            
+            {/* Corner Flourishes */}
+            <div className="absolute top-6 left-6 w-10 h-10 border-l-2 border-t-2 border-[#B56543]/40 rounded-tl-xl transition-all group-hover:w-12 group-hover:h-12" />
+            <div className="absolute top-6 right-6 w-10 h-10 border-r-2 border-t-2 border-[#B56543]/40 rounded-tr-xl transition-all group-hover:w-12 group-hover:h-12" />
+            <div className="absolute bottom-6 left-6 w-10 h-10 border-l-2 border-b-2 border-[#B56543]/40 rounded-bl-xl transition-all group-hover:w-12 group-hover:h-12" />
+            <div className="absolute bottom-6 right-6 w-10 h-10 border-r-2 border-b-2 border-[#B56543]/40 rounded-br-xl transition-all group-hover:w-12 group-hover:h-12" />
 
-                {/* Recap Text */}
-                <div className="recap-text space-y-2 mb-5 opacity-0">
-                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#5D4E3C] font-grandeur">
-                    Recap một năm
-                  </h3>
-                  <p className="text-xs md:text-sm text-[#8B6B4F]/90 tracking-wide font-light">
-                    Nơi những kí ức một năm qua
-                  </p>
+            {/* Recap Text */}
+            <div className="recap-text space-y-2 mb-5 opacity-0">
+              <h3 className="text-2xl md:text-3xl xl:text-4xl 2xl:text-5xl font-bold tracking-tight text-[#5D4E3C] font-grandeur">
+                Recap một năm
+              </h3>
+              <p className="text-sm md:text-base xl:text-lg 2xl:text-xl text-[#8B6B4F]/90 tracking-wide font-light">
+                Nơi những kí ức một năm qua
+              </p>
+            </div>
+
+            {/* QR Image Frame */}
+            <div className="my-6 mx-auto w-full aspect-square max-w-[300px] md:max-w-[400px] xl:max-w-[500px] 2xl:max-w-[600px] bg-[#FDFBF7]/90 rounded-2xl p-4 shadow-inner border-2 border-[#B56543]/20 relative z-10">
+              {qrCodeUrl ? (
+                <Image 
+                  src={qrCodeUrl}
+                  alt="QR Code"
+                  width={600}
+                  height={600}
+                  className="w-full h-full object-contain"
+                  unoptimized
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <div className="w-10 h-10 border-4 border-[#B56543] border-t-transparent rounded-full animate-spin" />
                 </div>
+              )}
+            </div>
 
-                {/* QR Image Frame */}
-                <div className="my-5 mx-auto w-full aspect-square max-w-[280px] md:max-w-[380px] lg:max-w-[450px] bg-[#FDFBF7]/90 rounded-2xl p-4 shadow-inner border-2 border-[#B56543]/20 relative z-10">
-                  {qrCodeUrl ? (
-                    <Image 
-                      src={qrCodeUrl}
-                      alt="QR Code"
-                      width={450}
-                      height={450}
-                      className="w-full h-full object-contain"
-                      unoptimized
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <div className="w-8 h-8 border-4 border-[#B56543] border-t-transparent rounded-full animate-spin" />
-                    </div>
-                  )}
-                </div>
-
-                {/* Sound Toggle */}
-                <div className="recap-text opacity-0 mt-5 pt-5 border-t border-[#B56543]/20">
-                  <div className="flex items-center justify-center gap-2 text-[#8B6B4F]/80">
-                    <button
-                      onClick={toggleSound}
-                      className="flex items-center gap-3 hover:text-[#B56543] transition-colors"
-                    >
-                      <span className="text-xs md:text-sm font-semibold">{isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}</span>
-                      <div className="flex items-end h-4 gap-[2.5px]">
-                        <span className="sound-bar" style={{ animationDelay: '0s', animationPlayState: isMuted ? 'paused' : 'running' }} />
-                        <span className="sound-bar" style={{ animationDelay: '0.2s', animationDuration: '0.8s', animationPlayState: isMuted ? 'paused' : 'running' }} />
-                        <span className="sound-bar" style={{ animationDelay: '0.4s', animationDuration: '1.2s', animationPlayState: isMuted ? 'paused' : 'running' }} />
-                      </div>
-                    </button>
+            {/* Sound Toggle */}
+            <div className="recap-text opacity-0 mt-6 pt-5 border-t border-[#B56543]/20">
+              <div className="flex items-center justify-center gap-2 text-[#8B6B4F]/80">
+                <button
+                  onClick={toggleSound}
+                  className="flex items-center gap-3 hover:text-[#B56543] transition-colors"
+                >
+                  <span className="text-sm md:text-base xl:text-lg 2xl:text-xl font-semibold">{isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}</span>
+                  <div className="flex items-end h-5 xl:h-6 gap-[3px]">
+                    <span className="sound-bar" style={{ animationDelay: '0s', animationPlayState: isMuted ? 'paused' : 'running' }} />
+                    <span className="sound-bar" style={{ animationDelay: '0.2s', animationDuration: '0.8s', animationPlayState: isMuted ? 'paused' : 'running' }} />
+                    <span className="sound-bar" style={{ animationDelay: '0.4s', animationDuration: '1.2s', animationPlayState: isMuted ? 'paused' : 'running' }} />
                   </div>
-                </div>
+                </button>
               </div>
             </div>
           </div>
-
         </div>
       </main>
     </div>
