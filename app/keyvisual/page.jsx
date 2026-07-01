@@ -605,7 +605,7 @@ export default function KeyvisualPage() {
 
                 {/* Recap Text */}
                 <div className="recap-text space-y-2 mb-5 opacity-0">
-                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#5D4E3C] font-grandeur">
+                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#5D4E3C] font-playfair">
                     Recap một năm
                   </h3>
                   <p className="text-xs md:text-sm text-[#8B6B4F]/90 tracking-wide font-light">
