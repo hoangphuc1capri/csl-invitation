@@ -423,7 +423,7 @@ export default function KeyvisualPage() {
   const [isMuted, setIsMuted] = useState(true);
   const playerReadyRef = useRef(false);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hon-gom.vercel.app';
-  const qrLink = 'https://www.facebook.com/share/v/1DNQfVsoki/';
+  const qrLink = 'https://www.uef.edu.vn/servicelearning/hoi-thao-talkshow/dat-ke-chuyen-nguoi-37170?gidzl=lu-tD0QA0YAobB0x1fS38xcKipmRaW8cf9MuEXgI27Ukb-fk4vOFTQYNxpv1mmqezPMzFcQCC8Ck0OW5AW';
   const iframeRef = useRef(null);
 
   useEffect(() => {
